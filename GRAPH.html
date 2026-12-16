@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Thinker · The Four Riders</title>
+<style>
+:root{--ink:#183832;--sub:#506760;--line:#d5dfd9;--green:#006953;--paper:#f5f6f1;--red:#a33e24;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{background:transparent;border:0;border-radius:8px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2165aa;outline-offset:3px}
+button:disabled{cursor:default;opacity:.38}
+button:not(:disabled):hover{filter:brightness(.95);background-color:#e8f2ec}
+header{color:#fff;background:#112f2b}
+main,.bar{width:min(1370px,94%);margin:auto}
+.bar,.brand,.row,.tools,.legend,.switch,.stephead,.track,.controls{display:flex;align-items:center;gap:12px}
+.bar,.row,.tools,.stephead{justify-content:space-between}
+.bar{min-height:70px;padding:10px 0}
+.brand{font-size:22px;font-weight:630;letter-spacing:-.6px}
+.brand span{font-size:14px;font-weight:440;letter-spacing:.2px;border-left:1px solid #4d6862;padding-left:15px;color:#d1e3dc}
+.switch{gap:4px;background:#24453f;padding:4px;border-radius:11px}
+.switch button{font-size:14px;font-weight:560;color:#d3e6df;padding:7px 15px}
+.switch button[aria-pressed=true],.switch button:hover{background:#e3f3e5;color:#103832}
+main{padding:28px 0}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(30px,3vw,44px)/1.13 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:30px}
+h3{font-size:17px;line-height:1.3}
+.sub{color:var(--sub);margin-top:7px}
+.kicker,.tag{font:600 11px/1.4 var(--mono);letter-spacing:1.35px;text-transform:uppercase;color:var(--green)}
+.intro{margin-bottom:21px}
+.intro .kicker{margin-bottom:7px}
+.stage{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(316px,1fr);border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;box-shadow:0 5px 15px #23493405}
+.visual{display:flex;flex-direction:column;min-width:0;background:radial-gradient(#dbe3dc .85px,transparent 1px) 0 0/16px 16px,#fbfcf9}
+.tools{padding:17px 22px 0;font-size:13px;flex-wrap:wrap;gap:6px}
+.legend{gap:15px;font-size:12px;color:var(--sub)}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;background:var(--dot);border-radius:50%;margin-right:6px}
+#map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3.7vw,78px);row-gap:48px;position:relative;align-content:center;flex:1;padding:30px clamp(18px,2.8vw,48px)}
+#map.bits{row-gap:32px;padding-block:22px}
+#edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.node{z-index:1;text-align:left;position:relative;background:white;border:1.5px solid #cbd8d0;box-shadow:0 3px 4px #173a3108;border-radius:12px;min-height:95px;padding:13px 14px;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:5px}
+.node .marker{font:600 11px var(--mono);letter-spacing:.7px;color:var(--sub)}
+.node strong{font-size:clamp(14px,1.2vw,18px);line-height:1.2;letter-spacing:-.25px}
+.node small{font-size:12px;line-height:1.3;color:var(--sub)}
+.node.open{border-color:#abc0dc;color:#32567d}
+.node.refuted,.node.blocked{border-color:#d9997f;color:var(--red);background:#fff6ee}
+.node.established,.node.compose,.node.bound{background:#edf8ef;border-color:#92c8a8;color:#075f49}
+.node.future{background:#f8faf7;border-color:#bccbc2;color:#576961;border-style:dashed}
+.node[aria-current=step]{box-shadow:0 0 0 3px white,0 0 0 5px currentColor,0 6px 13px #193f2f14}
+.node[aria-current=step] .marker{color:inherit}
+.node[aria-current=step] .marker:after{content:"  • SELECTED"}
+.track{margin-left:auto;gap:4px}
+.track button{height:32px;min-width:19px;padding:0 5px;font:600 12px var(--mono)}
+.track button[aria-current=step],#play{background:var(--ink);color:white}
+#play:hover{background:#265d51}
+.controls{background:white;padding:13px 20px;border-top:1px solid var(--line);gap:6px}
+.controls>button{border:1px solid var(--line);padding:6px 12px;font-weight:550;font-size:14px;min-height:36px}
+#play{min-width:100px}
+aside{padding:24px;border-left:1px solid var(--line);min-width:0}
+.stephead{margin-bottom:13px}
+.tag{letter-spacing:.3px;padding:4px 8px;border-radius:6px;background:#e8f5eb}
+.tag.bad{background:#fceddf;color:var(--red)}
+.tag.wait{background:#eaf1f9;color:#264f7d}
+#detail h2{font-size:clamp(25px,2vw,31px)}
+#detail p{margin-top:12px;font-size:15px}
+#detail .reason{color:var(--sub);font-size:14px}
+.example{background:#f4f6f2;border:1px solid #e0e7e1;border-radius:10px;padding:13px 14px;margin-top:16px;line-height:1.7}
+code,pre,.num{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+table{width:100%;text-align:left;border-collapse:collapse;font:500 13px/1.7 var(--mono)}
+th{font:600 12px/1.5 -apple-system,sans-serif;color:var(--sub);padding-bottom:6px}
+td{padding:4px 0;border-top:1px solid #d6e2da}
+td:last-child,th:last-child{text-align:right}
+.badtext{color:var(--red);font-weight:650}
+.yes{color:var(--green);font-weight:650}
+#riders{margin-top:26px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:13px}
+.rider{border:1px solid var(--line);background:white;padding:16px;border-radius:13px;text-align:left;display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.rider b{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:620}
+.rider b:after{content:"+";margin-left:auto;color:var(--sub);font:18px var(--mono)}
+.rider[aria-expanded=true] b:after{content:"−"}
+.rider[aria-expanded=true]{border-color:var(--green);box-shadow:inset 0 -2px var(--green)}
+.rider .symbol{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;color:var(--tone);background:var(--bg)}
+.rider .rule{color:var(--sub);font-size:14px}
+#review,details{margin-top:12px;border:1px solid var(--line);border-radius:13px;background:white;padding:15px 20px}
+#review p{max-width:100ch;margin-top:7px}
+#review .log{font-size:14px;margin-top:12px;padding:12px 14px;background:#f2f6f2;border-radius:9px}
+summary{font-weight:600;cursor:pointer}
+pre{padding:12px;background:#f4f6f2;white-space:pre-wrap;border-radius:8px}
+footer{display:flex;justify-content:space-between;gap:20px;color:var(--sub);font-size:13px;margin:18px 0 4px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:1110px){
+.stage{grid-template-columns:minmax(0,1.8fr) minmax(296px,1fr)}
+#map{column-gap:28px;padding-inline:20px}.node{padding:12px 10px}.node small{font-size:11px}
+.controls{gap:3px;padding-inline:12px}.track{gap:1px}.controls>button{padding:6px 9px}
+aside{padding:18px}.rgrid{gap:9px}.node[aria-current=step] .marker:after{content:" •"}
+}
+@media(max-width:905px){
+.stage{grid-template-columns:1fr}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+aside{border-left:0;border-top:1px solid var(--line)}#map{padding-inline:24px;column-gap:40px}
+.brand span{display:none}main{padding-top:19px}.intro{margin-bottom:15px}.node strong{font-size:16px}
+}
+@media(max-width:580px){
+.bar{gap:6px;min-height:60px}.brand{font-size:18px;gap:5px}.brand svg{width:24px}
+.switch button{font-size:12px;padding:6px 8px}
+.kicker{font-size:10px}.tools{padding:13px 12px 0}.legend{font-size:11px;gap:8px}
+#map,#map.bits{column-gap:19px;row-gap:24px;padding:19px 12px}
+.node{min-height:76px;padding:9px 6px;border-radius:9px;gap:4px}
+.node strong{font-size:13px;overflow-wrap:anywhere}.node small{display:none}.node .marker{font-size:10px}
+.track{order:-1;width:100%;justify-content:space-evenly;margin:0}
+.controls{flex-wrap:wrap;gap:5px;justify-content:center;padding:8px 0 11px}
+.track button{min-width:28px}#play{min-width:113px}.controls>button{padding:6px 12px}
+.rider{padding:12px}.rider b{font-size:15px;gap:6px}.rider .symbol{width:23px;height:23px}
+.rider .rule{font-size:13px}.rgrid{gap:8px}.row{align-items:start;flex-direction:column;gap:3px}
+footer{flex-direction:column;gap:5px}h2{font-size:26px}.sub{font-size:14px}
+}
+@media(max-width:375px){.rgrid{grid-template-columns:1fr}.brand svg{display:none}.rider b{font-size:16px}.tools strong{display:none}.switch button{padding-inline:6px}.controls>button{padding-inline:7px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 4L32 18 18 32 4 18Z M18 4V32M4 18H32" stroke="#9fdec6" stroke-width="1.7"/><g fill="#c6f5d9"><circle cx="18" cy="4" r="4"/><circle cx="32" cy="18" r="4"/><circle cx="18" cy="32" r="4"/><circle cx="4" cy="18" r="4"/></g><circle cx="18" cy="18" r="4" fill="#f7bf89"/></svg>Thinker <span>Research graph</span></div>
+<nav aria-label="Worked example" class="switch"><button id="bytes">Byte addition</button><button id="bits">Two bits</button></nav>
+</div></header>
+<main>
+<section class="intro"><p class="kicker" id="chapter"></p><h1 id="title"></h1><p id="intro" class="sub"></p></section>
+<section class="stage" aria-label="Recorded study">
+<div class="visual">
+<div class="tools"><strong>Evidence map</strong><div class="legend"><span style="--dot:#138967">Supported</span><span style="--dot:#b35132">Refuted</span><span style="--dot:#45689a">Open</span><span style="--dot:#97a79e">Later</span></div></div>
+<div id="map" role="group" aria-label="Select a step to inspect its evidence"><svg id="edges" aria-hidden="true"></svg></div>
+<div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="play">▶ Replay</button><button id="next" aria-label="Next step">Next →</button><div id="track" class="track" role="group" aria-label="Step number"></div></div>
+</div>
+<aside id="detail" aria-live="polite" aria-atomic="true"></aside>
+</section>
+<section id="riders"><div class="row"><h2>The Four Riders</h2><p class="sub">Select a rule to inspect this step.</p></div>
+<div class="rgrid" id="roles"></div><div id="review" hidden></div>
+</section>
+<details id="record"><summary>Recorded evidence &amp; Lean source</summary><div id="raw"></div></details>
+<footer><span>Recorded replay · Select a node or use ← and → to move through the journal.</span><span>Thinker Experimental · <a id="license" href="LICENSE">MIT License</a></span></footer>
+<noscript>Enable JavaScript to explore the recorded graph. The README includes a text walkthrough.</noscript>
+</main>
+<script id="trace" type="application/json">
+{
+  "bits": {
+    "bound": 3,
+    "completion": {
+      "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+      "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+      "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+      "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+    },
+    "features": [
+      "constant",
+      "low_bit",
+      "high_bit"
+    ],
+    "rows": 4,
+    "steps": [
+      {
+        "action": "check:range",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [],
+        "mode": "bound",
+        "outcome": "progress",
+        "revision": 2
+      },
+      {
+        "action": "check:Q-interface-0",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0
+        ],
+        "mode": "refuted",
+        "outcome": "negative_result",
+        "revision": 3,
+        "witness": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "action": "repair:Q-interface-0:57027ba7",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "candidates": [
+          [
+            0,
+            1
+          ]
+        ],
+        "columns": [
+          0
+        ],
+        "mode": "propose",
+        "outcome": "progress",
+        "revision": 4,
+        "screened": [
+          {
+            "blocked_by_witness": false,
+            "columns": [
+              0,
+              1
+            ]
+          },
+          {
+            "blocked_by_witness": true,
+            "columns": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "action": "check:Q-interface-0-1",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0,
+          1
+        ],
+        "mode": "refuted",
+        "outcome": "negative_result",
+        "revision": 5,
+        "witness": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "action": "repair:Q-interface-0:71f7d4d1",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "candidates": [],
+        "columns": [
+          0
+        ],
+        "mode": "propose",
+        "outcome": "inconclusive",
+        "revision": 6,
+        "screened": [
+          {
+            "blocked_by_witness": true,
+            "columns": [
+              0,
+              1
+            ]
+          },
+          {
+            "blocked_by_witness": true,
+            "columns": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "action": "repair:Q-interface-0-1:9dbc6677",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "candidates": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "columns": [
+          0,
+          1
+        ],
+        "mode": "propose",
+        "outcome": "progress",
+        "revision": 7,
+        "screened": [
+          {
+            "blocked_by_witness": false,
+            "columns": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "action": "check:Q-interface-0-1-2",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "mode": "established",
+        "outcome": "progress",
+        "revision": 8
+      },
+      {
+        "action": "compose:Q-interface-0-1-2",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0,
+          1,
+          2
+        ],
+        "entries": 4,
+        "mode": "compose",
+        "outcome": "progress",
+        "revision": 9
+      }
+    ]
+  },
+  "bytes": {
+    "bound": 510,
+    "completion": {
+      "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+      "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+      "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+      "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+    },
+    "features": [
+      "low_byte",
+      "parity",
+      "renamed_low_byte",
+      "carry"
+    ],
+    "rows": 511,
+    "steps": [
+      {
+        "action": "check:range",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [],
+        "mode": "bound",
+        "outcome": "progress",
+        "revision": 2
+      },
+      {
+        "action": "check:Q-interface-0",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0
+        ],
+        "mode": "refuted",
+        "outcome": "negative_result",
+        "revision": 3,
+        "witness": [
+          "0",
+          "256"
+        ]
+      },
+      {
+        "action": "repair:Q-interface-0:e79a469b",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "candidates": [
+          [
+            0,
+            3
+          ]
+        ],
+        "columns": [
+          0
+        ],
+        "mode": "propose",
+        "outcome": "progress",
+        "revision": 4,
+        "screened": [
+          {
+            "blocked_by_witness": true,
+            "columns": [
+              0,
+              1
+            ]
+          },
+          {
+            "blocked_by_witness": true,
+            "columns": [
+              0,
+              2
+            ]
+          },
+          {
+            "blocked_by_witness": false,
+            "columns": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "action": "check:Q-interface-0-3",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0,
+          3
+        ],
+        "mode": "established",
+        "outcome": "progress",
+        "revision": 5
+      },
+      {
+        "action": "compose:Q-interface-0-3",
+        "after": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "before": {
+          "assumptions": "Preconditions require supported judgments of the requested polarity; conflict and absence never count as support.",
+          "insight": "All declared alternatives retain reasons; only relevant, unattempted executable operations compete under the common policy.",
+          "justification": "The registered domain validator checks evidence; the kernel checks effect scope, history, exact bindings and unresolved outcomes.",
+          "question": "The exact goal routes and fact meanings persist; completion needs every literal of one route."
+        },
+        "columns": [
+          0,
+          3
+        ],
+        "entries": 511,
+        "mode": "compose",
+        "outcome": "progress",
+        "revision": 6
+      }
+    ]
+  }
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("trace").textContent);
+const pad=n=>String(n).padStart(2,"0");
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const base=location.pathname.endsWith("/experimental/GRAPH.html")?"../":"./";
+$("license").href=base+"LICENSE";
+const roles=[
+ ["question","Question","What must an answer establish?","#246084","#e5f2fa","M7 8a5 5 0 1 1 8 4l-3 2v2M12 20v.1"],
+ ["assumptions","Assumptions","Which conditions must hold?","#775091","#efe9f6","M12 3l9 17H3L12 3zM12 10v4m0 3v.1"],
+ ["insight","Insight","What did this step change?","#915321","#fff0d6","M8 15a7 7 0 1 1 8 0l-1 2H9zM10 21h4"],
+ ["justification","Justification","Which evidence supports the claim?","#006953","#ddf1e7","M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6"]
+];
+const guides={
+ bytes:{
+  title:"Can one byte tell us the full sum?",
+  intro:"Two additions can produce the same low byte. Follow the evidence that leads Thinker to keep the carry bit.",
+  cells:[[1,1],[2,1],[1,2],[2,2],[3,2],[3,1]],
+  links:[[1,2],[1,3],[3,4],[4,5],[5,6],[2,6]],
+  steps:[
+   ["Define the goal","Exact sum","What must we recover?","Given two unsigned bytes, recover their exact sum. The proposed interface shows only the low byte.","The target stays fixed. The study supplies the features and finite input domain."],
+   ["Check the range","511 possible sums","How large can the sum be?","Each input is between 0 and 255. Their sum ranges from 0 to 510, and every value in that range is reachable.","The range check remains valid even if the proposed interface fails."],
+   ["Low byte","0 and 256 collide","What does the low byte lose?","The two additions below look identical through this interface. A decoder seeing only 0 would have to give two different answers.","Thinker records the counterexample and rejects the low-byte claim. The main question stays open."],
+   ["Screen repairs","Try the carry bit","Which extra feature helps?","Parity and a copy of the low byte leave the collision intact. The carry bit separates 0 from 256.","The carry bit survives one test. Thinker opens a new question for the full domain."],
+   ["Check both fields","All 511 sums","Does the pair always work?","Any two rows with the same low byte and carry have equal sums. The check covers all 511 reachable sums.","The new view is sufficient. The earlier refutation of the low byte alone still holds."],
+   ["Recover the sum","Both checks hold","How do we reconstruct the sum?","The range check and complete decoder apply to the same inputs. Combining them answers the original question.","The Lean arithmetic theorem covers unsigned addition. The Python controller has separate software tests."]
+  ]
+ },
+ bits:{
+  title:"Can one counterexample be enough?",
+  intro:"Recover a two-bit number. The first repair solves one collision and leaves another.",
+  cells:[[1,1],[2,1],[1,2],[2,2],[2,3],[1,3],[3,3],[3,2],[3,1]],
+  links:[[1,2],[1,3],[3,4],[4,5],[3,6],[5,6],[5,7],[7,8],[8,9],[2,9]],
+  steps:[
+   ["Define the goal","Two-bit value","What must we recover?","Reconstruct a two-bit number using a declared set of fields. The starting view always returns 0.","The two candidate additions are the low bit and the high bit."],
+   ["Check the range","Four values","Which values are possible?","There are four inputs. Each is within the declared upper bound of 3.","Every later view uses this same domain. The bound remains a separate premise."],
+   ["Constant only","0 and 1 collide","Can a constant identify a number?","The interface returns 0 for two distinct targets. A decoder cannot choose correctly for both.","The witness rules out the constant as a complete view."],
+   ["Add a low bit","First proposal","Which bit separates 0 and 1?","The low bit distinguishes the first pair. The high bit alone still gives the same answer for both rows.","The proposed view needs a fresh check on all four values."],
+   ["Check low bit","0 and 2 collide","What did the first repair miss?","Both 0 and 2 have low bit 0. The new interface fails even though it separates the original pair.","The second witness is retained alongside the first."],
+   ["Retry one bit","No candidate","Can one bit fix the original view?","Starting from the constant again, the low bit fails on 0 and 2. The high bit fails on 0 and 1.","This exhausts the single-feature search for the original view. The main question stays open."],
+   ["Add a high bit","Second proposal","Can we use both bits together?","Keep the low bit and add the high bit. This distinguishes both known pairs.","Passing both witness checks opens a new candidate. A full check is still required."],
+   ["Check both bits","All four values","Can we distinguish every value?","Every observed pair of low and high bits identifies a single target over the four rows.","The constant remains part of the view and contributes no information."],
+   ["Recover value","Both checks hold","Can we close the question?","The complete decoder and the independent range check give a supported answer for every row.","Both earlier refutations remain in the journal. A successful alternative preserves them."]
+  ]
+ }
+};
+const map=$("map");
+let which="bytes",index=2,role=null,timer=null;
+const guide=()=>guides[which], run=()=>data[which];
+const step=i=>i===0?{mode:"setup",revision:1,action:"setup"}:run().steps[i-1];
+const fields=cols=>cols.map(c=>run().features[c].replaceAll("_"," ")).join(" + ");
+function kind(s){
+ if(s.mode==="propose")return s.candidates.length?"open":"blocked";
+ return s.mode==="setup"?"open":s.mode;
+}
+function proof(s){
+ if(s.mode==="bound" && which==="bytes")return "byte_sum_bound";
+ if(s.mode==="refuted")return which==="bytes"?"low_byte_insufficient":"no_decoder";
+ if(s.mode==="propose")return "blocked_refutes";
+ if(s.mode==="compose" && which==="bytes")return "byte_recombine";
+ return "sufficient_correct";
+}
+function example(s){
+ const bytes=which==="bytes";
+ if(s.witness){
+  const rows=s.witness.map(w=>{
+   const n=Number(w);
+   const input=bytes?(n===0?"0 + 0":"255 + 1"):n.toString(2).padStart(2,"0");
+   const view=bytes?n%256:s.columns.length===1?"0":"(0, "+(n%2)+")";
+   return "<tr><td>"+input+"</td><td>"+view+'</td><td class="badtext">'+n+"</td></tr>";
+  }).join("");
+  return "<table><thead><tr><th>Input</th><th>"+(bytes?"Low byte":"View")+"</th><th>Target</th></tr></thead><tbody>"+rows+"</tbody></table>";
+ }
+ if(s.screened){
+  return '<table><thead><tr><th>Added field</th><th>Witness test</th></tr></thead><tbody>'+s.screened.map(item=>{
+   const extra=item.columns.filter(n=>!s.columns.includes(n));
+   return "<tr><td>"+esc(fields(extra))+"</td>"+(item.blocked_by_witness?'<td class="badtext">Blocked</td>':'<td class="yes">Candidate</td>')+"</tr>";
+  }).join("")+"</tbody></table>";
+ }
+ if(s.mode==="setup")return bytes?"<code>0 ≤ a, b ≤ 255<br>observed = (a + b) % 256<br>target = a + b</code>":"<code>inputs = 00, 01, 10, 11<br>observed = 0<br>target = 0, 1, 2, 3</code>";
+ if(s.mode==="bound")return "<code>0 ≤ target ≤ "+run().bound+"<br>"+run().rows+" rows within the bound</code>";
+ if(s.mode==="compose")return "<code>"+(bytes?"sum = low byte + 256 × carry":"value = low bit + 2 × high bit")+'</code><br><span class="yes">'+s.entries+" decoder entries · Goal answered</span>";
+ return "<code>View = "+esc(fields(s.columns))+'</code><br><span class="yes">'+run().rows+" rows · No conflicting targets</span>";
+}
+function inspect(){
+ const s=step(index),t=guide().steps[index],k=kind(s);
+ const label=({bound:"Verified",refuted:"Refuted",open:index?"Open candidate":"Setup",blocked:"Blocked",established:"Verified",compose:"Answered"})[k];
+ $("detail").innerHTML=`<div class="stephead"><span class="kicker">Step ${pad(index+1)} / ${pad(guide().steps.length)}</span><span class="tag ${["blocked","refuted"].includes(k)?"bad":k==="open"?"wait":""}">${label}</span></div>
+ <h2>${t[2]}</h2><p>${t[3]}</p><div class="example">${example(s)}</div><p class="reason">${t[4]}</p>`;
+ const {before,after,...evidence}=s;
+ $("raw").innerHTML=`<p class="sub">Journal revision ${s.revision} · ${index===0?"Authored problem definition":s.mode==="compose"?"Python composition and completion review":"Native Lean checker and Python validation"}</p>
+ <pre>${esc(JSON.stringify(evidence,null,2))}</pre><p>Related Lean statement in <a href="${base}thinker-lean/ThinkerLean/InterfaceRepair.lean">InterfaceRepair.lean</a> · <code>${proof(s)}</code></p><p class="sub">These checks apply to the declared finite domain. The replay reads saved results and runs no prover in the browser.</p>`;
+}
+function review(){
+ const view=$("review"),s=step(index),t=guide().steps[index];
+ view.hidden=role===null;
+ document.querySelectorAll(".rider").forEach((b,i)=>b.setAttribute("aria-expanded",String(i===role)));
+ if(view.hidden)return;
+ const [key,name]=roles[role];
+ const assumption=which==="bytes"?"The only inputs are unsigned bytes. Every field is a function of their sum.":"Each row represents one of the four two-bit values. All proposed views use the same rows.";
+ const lessons=[t[2],assumption,t[4],s.witness?"A single pair with equal observations and distinct targets refutes sufficiency. Admitting that evidence preserves the negative result.":s.screened?"Known counterexamples can rule out an extension. A surviving option still needs a full check.":t[3]];
+ let html=`<h3>${name} · Step ${pad(index+1)}</h3><p>${lessons[role]}</p>`;
+ if(index===0)html+='<p class="sub">The setup packet declares the problem. Automated reviews start with the next action.</p>';
+ else{
+  const stages=[["Before execution",s.before],["After execution",s.after]];
+  if(s.mode==="compose")stages.push(["Completion",run().completion]);
+  html+=stages.map(([stage,notes])=>`<div class="log"><strong>${stage} · Admit</strong><br>${esc(notes[key])}</div>`).join("");
+  html+='<p class="sub">The recorded notes come from a shared reviewer. A revise decision would stop this action or keep the result out of the journal.</p>';
+ }
+ view.innerHTML=html;
+}
+roles.forEach(([key,name,rule,color,bg,path],i)=>{
+ const b=document.createElement("button");
+ b.className="rider";b.setAttribute("aria-controls","review");
+ b.innerHTML=`<b><span class="symbol" style="--tone:${color};--bg:${bg}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></span>${name}</b><span class="rule">${rule}</span>`;
+ b.onclick=()=>{stop();role=role===i?null:i;review();if(role!==null)$("review").scrollIntoView({block:"nearest"})};
+ $("roles").append(b);
+});
+function draw(){
+ const svg=$("edges"),box=map.getBoundingClientRect();
+ const paths=guide().links.map(([a,b])=>{
+  const A=$("n"+a).getBoundingClientRect(),B=$("n"+b).getBoundingClientRect();
+  let x=A.left-box.left+A.width/2,y=A.top-box.top+A.height/2;
+  let u=B.left-box.left+B.width/2,v=B.top-box.top+B.height/2;
+  if(Math.abs(x-u)>2){
+   const d=Math.sign(u-x);x+=d*(A.width/2+2);u-=d*(B.width/2+4);
+  }else{
+   const d=Math.sign(v-y);y+=d*(A.height/2+2);v-=d*(B.height/2+4);
+  }
+  const later=b>index+1;
+  return `<path d="M${x} ${y}L${u} ${v}" stroke="${later?"#a0afa7":"#237961"}" stroke-width="1.8" ${later?'stroke-dasharray="4 4"':""} marker-end="url(#${later?"later":"done"})"/>`;
+ });
+ svg.innerHTML='<defs>'+["later","done"].map((id,i)=>`<marker id="${id}" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L5 3.5 0 7" fill="${i?"#237961":"#a0afa7"}"/></marker>`).join("")+'</defs>'+paths.join("");
+}
+function select(i,write=true){
+ index=Math.max(0,Math.min(i,guide().steps.length-1));
+ if(index===guide().steps.length-1)stop();
+ guide().steps.forEach((t,j)=>{
+  const n=$("n"+(j+1));
+  n.className="node "+kind(step(j))+(j>index?" future":"");
+  [n,$("t"+(j+1))].forEach(b=>b.setAttribute("aria-current",j===index?"step":"false"));
+ });
+ $("prev").disabled=index===0;$("next").disabled=index===guide().steps.length-1;
+ inspect();review();draw();
+ if(write && location.hash!==`#${which}-${index+1}`)location.replace(`#${which}-${index+1}`);
+}
+function mount(c,i,write=true){
+ stop();which=c;
+ const bytes=c==="bytes",g=guide();
+ $("chapter").textContent="Interface repair   /   Study "+(bytes?"01":"02");
+ $("title").textContent=g.title;$("intro").textContent=g.intro;
+ for(const k of ["bytes","bits"])$(k).setAttribute("aria-pressed",String(k===c));
+ map.className=c;map.querySelectorAll("button").forEach(n=>n.remove());$("track").replaceChildren();
+ g.steps.forEach(([name,info],j)=>{
+  const b=document.createElement("button"),dot=document.createElement("button");
+  b.id="n"+(j+1);dot.id="t"+(j+1);dot.textContent=j+1;
+  const [col,row]=g.cells[j];b.style.gridArea=row+" / "+col;
+  b.innerHTML=`<span class="marker">${pad(j+1)}</span><strong>${name}</strong><small>${info}</small>`;
+  dot.setAttribute("aria-label","Step "+(j+1)+" · "+name);
+  b.onclick=dot.onclick=()=>{stop();select(j)};
+  map.append(b);$("track").append(dot);
+ });
+ select(i,write);
+}
+function stop(paused=false){
+ clearInterval(timer);timer=null;$("play").textContent=paused?"▶ Resume":"▶ Replay";
+}
+$("play").onclick=()=>{
+ if(timer){stop(true);return}
+ if($("play").textContent.includes("Replay"))select(0);
+ $("play").textContent="Ⅱ Pause";
+ timer=setInterval(()=>select(index+1),3600);
+};
+$("prev").onclick=()=>{stop();select(index-1)};
+$("next").onclick=()=>{stop();select(index+1)};
+$("bytes").onclick=()=>mount("bytes",0);
+$("bits").onclick=()=>mount("bits",0);
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();stop();select(index+(e.key==="ArrowLeft"?-1:1));
+});
+function fromHash(){
+ const m=location.hash.match(/^#(bytes|bits)-(\d+)$/);
+ if(!m)return mount("bytes",2,false);
+ const i=Math.max(0,Math.min(+m[2]-1,guides[m[1]].steps.length-1));
+ if(m[1]!==which||i!==index||!$("n1"))mount(m[1],i,false);
+}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+new ResizeObserver(draw).observe(map);
+</script>
+</body>
+</html>

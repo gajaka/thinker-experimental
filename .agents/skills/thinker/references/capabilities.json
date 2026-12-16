@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "thinker",
+      "role": "orchestrator",
+      "operations": {}
+    },
+    {
+      "name": "thinker-question",
+      "role": "question",
+      "operations": {
+        "brainstorm": {
+          "targets": [
+            "goal",
+            "question",
+            "system",
+            "functionality",
+            "insight"
+          ],
+          "input": "Goal, known context and uncertainty",
+          "output": "Candidate questions with distinct meanings, purposes and expected insight"
+        },
+        "clarify": {
+          "targets": [
+            "question"
+          ],
+          "input": "An ambiguous inquiry and relevant context",
+          "output": "Clarified meaning, answer requirements and explicit refinement links"
+        },
+        "decompose": {
+          "targets": [
+            "question"
+          ],
+          "input": "A question with its goal and answer requirements",
+          "output": "Shared subquestions and an explicit answer-composition rule"
+        },
+        "compare": {
+          "targets": [
+            "question"
+          ],
+          "input": "Questions with their contexts and answer requirements",
+          "output": "Explained similarities, scope differences and candidate answer-transport obligations"
+        },
+        "reassess": {
+          "targets": [
+            "question"
+          ],
+          "input": "An existing question and a changed research situation",
+          "output": "Justified work or answer assessment, preserving previous meaning and history"
+        }
+      }
+    },
+    {
+      "name": "thinker-question-structure",
+      "role": "question",
+      "operations": {
+        "decompose": {
+          "targets": [
+            "question"
+          ],
+          "input": "A parent inquiry and its answer requirements",
+          "output": "Shared subquestions with roles and a rule for composing their answers"
+        },
+        "compose": {
+          "targets": [
+            "question"
+          ],
+          "input": "Parent contract and child answers with their contexts and evidence",
+          "output": "A justified parent answer or explicit unresolved obligations"
+        },
+        "answer_transfer": {
+          "targets": [
+            "question"
+          ],
+          "input": "Source and destination inquiries with their answer contracts",
+          "output": "A directed answer transformation, preconditions, preservation obligation and support status"
+        }
+      }
+    },
+    {
+      "name": "thinker-assumptions",
+      "role": "assumptions",
+      "operations": {
+        "inspect_context": {
+          "targets": [
+            "goal",
+            "question",
+            "claim",
+            "insight",
+            "construction",
+            "system"
+          ],
+          "input": "An inquiry or construction and its proposed scope",
+          "output": "Explicit contexts, assumptions and missing definition or nonvacuity obligations"
+        },
+        "check_dependencies": {
+          "targets": [
+            "assumption",
+            "question",
+            "claim",
+            "insight"
+          ],
+          "input": "A changed or contested premise and dependent results",
+          "output": "Applicability findings and questions requiring reassessment"
+        },
+        "inspect_preservation": {
+          "targets": [
+            "question",
+            "construction",
+            "invariant",
+            "system"
+          ],
+          "input": "State model, operations and a proposed invariant",
+          "output": "Precise preservation obligations and candidate counterconditions"
+        }
+      }
+    },
+    {
+      "name": "thinker-insight",
+      "role": "insight",
+      "operations": {
+        "experiment": {
+          "targets": [
+            "goal",
+            "question",
+            "claim",
+            "construction"
+          ],
+          "input": "An explicit question, model and feasible experiment",
+          "output": "Executed observations, their artifacts and scope, or an accurately recorded failure"
+        },
+        "construct": {
+          "targets": [
+            "goal",
+            "question",
+            "insight"
+          ],
+          "input": "A desired object, conditions and acceptance requirements",
+          "output": "A construction and the obligations needed to justify its properties"
+        },
+        "derive": {
+          "targets": [
+            "question",
+            "claim",
+            "insight",
+            "invariant",
+            "counterexample"
+          ],
+          "input": "Supported premises and their contexts",
+          "output": "An explicit inference, a justified consequence and any newly opened inquiry"
+        },
+        "assess_interest": {
+          "targets": [
+            "goal",
+            "question",
+            "insight"
+          ],
+          "input": "Current goals, knowledge, uncertainties and resources",
+          "output": "Reasoned priorities and conditions for revisiting them"
+        }
+      }
+    },
+    {
+      "name": "thinker-justification",
+      "role": "justification",
+      "operations": {
+        "inspect_source": {
+          "targets": [
+            "goal",
+            "question",
+            "claim",
+            "evidence"
+          ],
+          "input": "A source artifact and the research issue it could inform",
+          "output": "Attributed claims, exact passages, source identity and limited support conclusions"
+        },
+        "check_counterexample": {
+          "targets": [
+            "question",
+            "claim",
+            "counterexample"
+          ],
+          "input": "A target claim, its domain and a candidate witness",
+          "output": "Witness validation or an explicit unmet obligation"
+        },
+        "attempt_proof": {
+          "targets": [
+            "question",
+            "claim",
+            "invariant"
+          ],
+          "input": "An exact statement, assumptions and available proving method",
+          "output": "Proof artifacts, scoped formal records or an unresolved attempt"
+        },
+        "review_evidence": {
+          "targets": [
+            "question",
+            "claim",
+            "insight",
+            "counterexample",
+            "evidence"
+          ],
+          "input": "Proposed conclusions and supporting artifacts",
+          "output": "Supported statuses, scope corrections and missing justification"
+        }
+      }
+    },
+    {
+      "name": "thinker-repair-plan",
+      "role": "question",
+      "operations": {
+        "revise_interface": {
+          "targets": [
+            "question"
+          ],
+          "input": "Exact parent goal, failed interface and checked model-bound counterexamples",
+          "output": "Retained failed routes and independent results, screened open interface candidates, and explicit composition obligations"
+        }
+      }
+    }
+  ]
+}

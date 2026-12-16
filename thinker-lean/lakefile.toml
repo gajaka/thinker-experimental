@@ -1,0 +1,14 @@
+name = "thinker_lean"
+version = "0.1.0"
+defaultTargets = ["thinker_repair"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "ThinkerLean"
+
+[[lean_exe]]
+name = "thinker_repair"
+root = "RepairMain"
