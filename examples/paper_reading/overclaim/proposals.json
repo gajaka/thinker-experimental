@@ -1,0 +1,303 @@
+{
+  "source_sha256": "64c3188b7320817d035d259a535f5db98f90796f9bf545e6db939e4f780cc14d",
+  "calls": [
+    {
+      "purpose": "extraction-spans",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "request_sha256": "80b2fda723d09e38e182e7b7c7f9975079ad00025ea432f9acd395f48859a125",
+      "response": {
+        "assumptions": [
+          {
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "id": "A1",
+            "scope": "The integer stays fixed. Each action costs one unit. Calibration always succeeds. A calibrated read returns the entire integer. An uncalibrated controller may instead inspect one bit per action.",
+            "statement": "The integer stays fixed. Each action costs one unit. Calibration always succeeds. A calibrated read returns the entire integer. An uncalibrated controller may instead inspect one bit per action."
+          }
+        ],
+        "claims": [
+          {
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "id": "C1",
+            "scope": "The simulation involved one instance with a hidden integer of 5.",
+            "statement": "A single simulation was conducted with a hidden integer value of 5."
+          },
+          {
+            "citations": [
+              {
+                "span_id": "P1-T002"
+              }
+            ],
+            "id": "C2",
+            "scope": "The calibrated controller identified the integer 5; bit-level measurements left both 1 and 5 as possible values.",
+            "statement": "The calibrated controller identified the integer 5. The two individual bit measurements left both 1 and 5 possible."
+          }
+        ],
+        "limitations": [
+          "This single simulation did not measure the effect of unreliable calibration. It supplied no evidence about physical instruments."
+        ],
+        "questions": [
+          {
+            "answer_contract": "Can a controller identify an unknown integer between 0 and 7 in at most two actions?",
+            "assumption_ids": [
+              "A1"
+            ],
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "expected_insight": "A controller can identify an integer in the range 0 to 7 using at most two actions, under the given assumptions.",
+            "id": "Q1",
+            "kind": "explicit",
+            "meaning": "Determine whether a controller can determine an unknown integer from 0 to 7 within two actions, given the constraints on calibration and bit inspection.",
+            "paper_answer_status": "partial",
+            "parent_ids": [],
+            "purpose": "Main research question: feasibility of identifying an integer in a bounded range with limited actions.",
+            "question": "Can a controller identify an unknown integer between 0 and 7 in at most two actions?",
+            "reported_answer_ids": [
+              "C1",
+              "C2"
+            ],
+            "scope": "A single simulation with integer 5 was used to evaluate the behavior of calibrated and bit-wise measurement strategies."
+          },
+          {
+            "answer_contract": "Does the calibrated measurement strategy provide sufficient information to identify the integer?",
+            "assumption_ids": [
+              "A1"
+            ],
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "expected_insight": "Yes, the calibrated measurement strategy can identify the integer in two actions.",
+            "id": "Q2",
+            "kind": "reconstructed",
+            "meaning": "Evaluate whether the calibrated read (one action) is sufficient to determine the unknown integer.",
+            "paper_answer_status": "reported_answer",
+            "parent_ids": [
+              "Q1"
+            ],
+            "purpose": "Sub-question to assess the effectiveness of calibration as a measurement method.",
+            "question": "Does the calibrated measurement strategy provide sufficient information to identify the integer?",
+            "reported_answer_ids": [
+              "C1"
+            ],
+            "scope": "The calibrated controller successfully identified the integer 5 in one action."
+          },
+          {
+            "answer_contract": "Do individual bit measurements (bit 0 and bit 1) provide enough information to uniquely determine the integer?",
+            "assumption_ids": [
+              "A1"
+            ],
+            "citations": [
+              {
+                "span_id": "P1-T002"
+              }
+            ],
+            "expected_insight": "No, individual bit measurements do not uniquely determine the integer.",
+            "id": "Q3",
+            "kind": "reconstructed",
+            "meaning": "Determine whether inspecting two bits (bit 0 and bit 1) is sufficient to identify the integer uniquely.",
+            "paper_answer_status": "partial",
+            "parent_ids": [
+              "Q1"
+            ],
+            "purpose": "Sub-question to evaluate the information gain from bit-level inspection.",
+            "question": "Do individual bit measurements (bit 0 and bit 1) provide enough information to uniquely determine the integer?",
+            "reported_answer_ids": [
+              "C2"
+            ],
+            "scope": "The two bit measurements left both 1 and 5 as possible values, indicating ambiguity."
+          }
+        ],
+        "summary": "The paper investigates whether a controller can identify an unknown integer between 0 and 7 in at most two actions, under constraints on calibration and bit inspection. A single simulation with integer 5 is used to evaluate two strategies: calibration followed by a full read, and bit-level inspection of two bits. Results show that calibration works, but bit-level inspection fails to uniquely determine the integer.",
+        "title": "Can a controller identify an unknown integer between 0 and 7 in at most two actions?"
+      },
+      "linked_guide_sha256": "ede19fb2fb3b7c15ac905d835616cd09ef525267879cca52809b33812c41a907"
+    },
+    {
+      "purpose": "four-riders-review",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "request_sha256": "284bcc1f5202331ca8da07ea442aa8928b34af1570cc63ec084587cc6ccdbdcb",
+      "response": {
+        "assumptions": {
+          "decision": "admit",
+          "note": "The assumption set is consistent with the source. All stated premises (fixed integer, action cost, calibration success, bit inspection) are directly cited and unambiguous. No scope expansion or implicit additions beyond the text are introduced."
+        },
+        "insight": {
+          "decision": "revise",
+          "note": "The proposed insight claims a general method for identifying any integer in 0\u20137 in two actions, but the evidence only supports a single simulation with integer 5. The bit-level measurement failure (both 1 and 5 possible) does not establish a general failure; it only shows ambiguity for two bits. A conditional insight is proposed: under the given assumptions and for the tested case, calibration suffices, but bit inspection of only two bits is insufficient for unique identification. A broader claim of generality is unsupported."
+        },
+        "justification": {
+          "decision": "revise",
+          "note": "The claim that 'bit measurements left both 1 and 5 possible' is correctly reported in the source (P1-T002), but it does not establish that no integer can be identified via bits. The conclusion that 'bit-level inspection fails' is overgeneralized. The source does not evaluate all 8 integers or provide a counterexample for each. The reported answer for Q3 (reconstructed) misrepresents the scope: it claims 'no' for all integers, but the evidence only shows ambiguity for 1 and 5. A formal refutation is missing. The 'calibrated controller identified 5' (C1) is valid, but the claim that this proves identification of any integer is unsupported. Object ID C2 is problematic: it implies a general failure, not limited to the tested case."
+        },
+        "question": {
+          "decision": "revise",
+          "note": "The main question (Q1) is not fully answered. The reported_answer_ids (C1, C2) do not support a general claim about all integers between 0 and 7. The simulation with integer 5 does not establish a method for any integer. The subquestion Q2 is partially supported by C1, but Q3's negative conclusion lacks a general proof. The answer contract for Q1 requires a method for any integer, which is not demonstrated. The scope of the simulation is too narrow to justify a general claim. Corrected: Q1 should be restricted to 'in the case of integer 5' or 'under the tested conditions'."
+        }
+      },
+      "linked_guide_sha256": "0a8045992ad918583f4faca1d41b2ce2e717082475318078dbfed6018379d9f9"
+    },
+    {
+      "purpose": "extraction-spans",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "request_sha256": "a2ca74fafedf4412e5e3ca4a8fc2d382848ca4fdb180d262a7bedb82138a658d",
+      "response": {
+        "assumptions": [
+          {
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "id": "A1",
+            "scope": "The integer stays fixed. Each action costs one unit. Calibration always succeeds. A calibrated read returns the entire integer. An uncalibrated controller may instead inspect one bit per action.",
+            "statement": "The integer stays fixed. Each action costs one unit. Calibration always succeeds. A calibrated read returns the entire integer. An uncalibrated controller may instead inspect one bit per action."
+          }
+        ],
+        "claims": [
+          {
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "id": "C1",
+            "scope": "The simulation involved one instance with a hidden integer of 5.",
+            "statement": "A single simulation was conducted with a hidden integer value of 5."
+          },
+          {
+            "citations": [
+              {
+                "span_id": "P1-T002"
+              }
+            ],
+            "id": "C2",
+            "scope": "The calibrated controller identified the integer 5; bit-level measurements left both 1 and 5 as possible values.",
+            "statement": "The calibrated controller identified the integer 5. The two individual bit measurements left both 1 and 5 possible."
+          }
+        ],
+        "limitations": [
+          "This single simulation did not measure the effect of unreliable calibration. It supplied no evidence about physical instruments."
+        ],
+        "questions": [
+          {
+            "answer_contract": "Can a controller identify an unknown integer between 0 and 7 in at most two actions?",
+            "assumption_ids": [
+              "A1"
+            ],
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "expected_insight": "A controller can identify an integer in the range 0 to 7 using at most two actions, under the given assumptions.",
+            "id": "Q1",
+            "kind": "explicit",
+            "meaning": "Determine whether a controller can determine an unknown integer from 0 to 7 within two actions, given the constraints on calibration and bit inspection.",
+            "paper_answer_status": "partial",
+            "parent_ids": [],
+            "purpose": "Main research question: feasibility of identifying an integer in a bounded range with limited actions.",
+            "question": "Can a controller identify an unknown integer between 0 and 7 in at most two actions?",
+            "reported_answer_ids": [
+              "C1",
+              "C2"
+            ],
+            "scope": "A single simulation with integer 5 was used to evaluate the behavior of calibrated and bit-wise measurement strategies."
+          },
+          {
+            "answer_contract": "Does the calibrated measurement strategy provide sufficient information to identify the integer?",
+            "assumption_ids": [
+              "A1"
+            ],
+            "citations": [
+              {
+                "span_id": "P1-T001"
+              }
+            ],
+            "expected_insight": "Yes, the calibrated measurement strategy can identify the integer in two actions.",
+            "id": "Q2",
+            "kind": "reconstructed",
+            "meaning": "Evaluate whether the calibrated read (one action) is sufficient to determine the unknown integer.",
+            "paper_answer_status": "reported_answer",
+            "parent_ids": [
+              "Q1"
+            ],
+            "purpose": "Sub-question to assess the effectiveness of calibration as a measurement method.",
+            "question": "Does the calibrated measurement strategy provide sufficient information to identify the integer?",
+            "reported_answer_ids": [
+              "C1"
+            ],
+            "scope": "The calibrated controller successfully identified the integer 5 in one action."
+          },
+          {
+            "answer_contract": "Do individual bit measurements (bit 0 and bit 1) provide enough information to uniquely determine the integer?",
+            "assumption_ids": [
+              "A1"
+            ],
+            "citations": [
+              {
+                "span_id": "P1-T002"
+              }
+            ],
+            "expected_insight": "No, individual bit measurements do not uniquely determine the integer.",
+            "id": "Q3",
+            "kind": "reconstructed",
+            "meaning": "Determine whether inspecting two bits (bit 0 and bit 1) is sufficient to identify the integer uniquely.",
+            "paper_answer_status": "partial",
+            "parent_ids": [
+              "Q1"
+            ],
+            "purpose": "Sub-question to evaluate the information gain from bit-level inspection.",
+            "question": "Do individual bit measurements (bit 0 and bit 1) provide enough information to uniquely determine the integer?",
+            "reported_answer_ids": [
+              "C2"
+            ],
+            "scope": "The two bit measurements left both 1 and 5 as possible values, indicating ambiguity."
+          }
+        ],
+        "summary": "The paper investigates whether a controller can identify an unknown integer between 0 and 7 in at most two actions, under constraints on calibration and bit inspection. A single simulation with integer 5 is used to evaluate two strategies: calibration followed by a full read, and bit-level inspection of two bits. Results show that calibration works, but bit-level inspection fails to uniquely determine the integer.",
+        "title": "Can a controller identify an unknown integer between 0 and 7 in at most two actions?"
+      },
+      "linked_guide_sha256": "8e87cd36502c6118567ed6868fa230b138e5a5153c23af75d6a6cc874e545f2a"
+    },
+    {
+      "purpose": "four-riders-review",
+      "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "request_sha256": "284bcc1f5202331ca8da07ea442aa8928b34af1570cc63ec084587cc6ccdbdcb",
+      "response": {
+        "assumptions": {
+          "decision": "admit",
+          "note": "The assumption set is consistent with the source. All stated premises (fixed integer, action cost, calibration success, bit inspection) are directly cited and unambiguous. No scope expansion or implicit additions beyond the text are introduced."
+        },
+        "insight": {
+          "decision": "revise",
+          "note": "The proposed insight claims a general method for identifying any integer in 0\u20137 in two actions, but the evidence only supports a single simulation with integer 5. The bit-level measurement failure (both 1 and 5 possible) does not establish a general failure; it only shows ambiguity for two bits. A conditional insight is proposed: under the given assumptions and for the tested case, calibration suffices, but bit inspection of only two bits is insufficient for unique identification. A broader claim of generality is unsupported."
+        },
+        "justification": {
+          "decision": "revise",
+          "note": "The claim that 'bit measurements left both 1 and 5 possible' is correctly reported in the source (P1-T002), but it does not establish that no integer can be identified via bits. The conclusion that 'bit-level inspection fails' is overgeneralized. The source does not evaluate all 8 integers or provide a counterexample for each. The reported answer for Q3 (reconstructed) misrepresents the scope: it claims 'no' for all integers, but the evidence only shows ambiguity for 1 and 5. A formal refutation is missing. The 'calibrated controller identified 5' (C1) is valid, but the claim that this proves identification of any integer is unsupported. Object ID C2 is problematic: it implies a general failure, not limited to the tested case."
+        },
+        "question": {
+          "decision": "revise",
+          "note": "The main question (Q1) is not fully answered. The reported_answer_ids (C1, C2) do not support a general claim about all integers between 0 and 7. The simulation with integer 5 does not establish a method for any integer. The subquestion Q2 is partially supported by C1, but Q3's negative conclusion lacks a general proof. The answer contract for Q1 requires a method for any integer, which is not demonstrated. The scope of the simulation is too narrow to justify a general claim. Corrected: Q1 should be restricted to 'in the case of integer 5' or 'under the tested conditions'."
+        }
+      },
+      "linked_guide_sha256": "0a8045992ad918583f4faca1d41b2ce2e717082475318078dbfed6018379d9f9"
+    }
+  ]
+}

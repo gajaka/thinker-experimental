@@ -1,0 +1,23 @@
+{
+  "retrieved_utc": "2026-11-09T11:11:01.416003+00:00",
+  "sources": [
+    {
+      "file": "c17.bench",
+      "url": "https://sportlab.usc.edu/~msabrishami/files/bench/c17.bench",
+      "sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
+      "bytes": 255
+    },
+    {
+      "file": "c17.v",
+      "url": "https://sportlab.usc.edu/~msabrishami/files/verilog/c17.v",
+      "sha256": "e21132af44e38fd9a972c9f8075e922c4c734226531e92ce449b33506aab665b",
+      "bytes": 381
+    },
+    {
+      "file": "c17-toronto.bench",
+      "url": "https://www.eecg.utoronto.ca/~ece1767/project/circuits/c17.bench",
+      "sha256": "c73311f43a8088a686c0887551b9ec80c1305568633f789b3ac9f42419d5eb35",
+      "bytes": 185
+    }
+  ]
+}

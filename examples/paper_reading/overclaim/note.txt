@@ -1,0 +1,16 @@
+Choosing measurements with a budget of two actions
+
+Question
+Can a controller identify an unknown integer between 0 and 7 in at most two actions?
+
+Assumptions
+The integer stays fixed. Each action costs one unit. Calibration always succeeds. A calibrated read returns the entire integer. An uncalibrated controller may instead inspect one bit per action.
+
+Method
+We simulated one instance with hidden integer 5. The first controller calibrated the device and then read it. The second controller inspected bit 0 and bit 1, counting from the least significant bit.
+
+Observations
+The calibrated controller identified 5. The two individual bit measurements left both 1 and 5 possible.
+
+Limitations
+This single simulation did not measure the effect of unreliable calibration. It supplied no evidence about physical instruments.

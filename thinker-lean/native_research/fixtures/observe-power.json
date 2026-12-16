@@ -1,0 +1,59 @@
+{
+  "base_revision": 1,
+  "target": "Q-defined-boot",
+  "context": "authored-power-clock-all-worlds-v1",
+  "assumptions": [
+    "Exactly the four listed worlds are considered.",
+    "Boot means the Boolean conjunction of power and clock in this model.",
+    "Each answer map is deterministic and complete on the declared worlds.",
+    "The actual world is one of the listed rows and all admitted readings are truthful."
+  ],
+  "skill": "thinker-record-observation",
+  "operation": "record",
+  "reason": "Demonstrate the native sequence on the authored finite model.",
+  "before": {
+    "question": {
+      "decision": "admit",
+      "note": "The exact boot question is unchanged."
+    },
+    "assumptions": {
+      "decision": "admit",
+      "note": "Finite coverage and truthful exact readings are explicit premises."
+    },
+    "insight": {
+      "decision": "admit",
+      "note": "This step reduces uncertainty or checks whether the target is determined."
+    },
+    "justification": {
+      "decision": "admit",
+      "note": "The native handler recomputes the finite contract; physical truth is not certified."
+    }
+  },
+  "after": {
+    "question": {
+      "decision": "admit",
+      "note": "The exact boot question is unchanged."
+    },
+    "assumptions": {
+      "decision": "admit",
+      "note": "Finite coverage and truthful exact readings are explicit premises."
+    },
+    "insight": {
+      "decision": "admit",
+      "note": "This step reduces uncertainty or checks whether the target is determined."
+    },
+    "justification": {
+      "decision": "admit",
+      "note": "The native handler recomputes the finite contract; physical truth is not certified."
+    }
+  },
+  "action": {
+    "kind": "record",
+    "observation": {
+      "id": "O-power",
+      "probe": 0,
+      "value": "off",
+      "source": "Authored fixture off_stopped; not a physical measurement."
+    }
+  }
+}

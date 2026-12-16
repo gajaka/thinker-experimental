@@ -1,0 +1,258 @@
+{
+  "domain": {
+    "omega": [
+      "-0.36",
+      "0.05"
+    ],
+    "theta": [
+      "-0.97",
+      "-0.07"
+    ],
+    "vx": [
+      "0.97",
+      "3.49"
+    ],
+    "vy": [
+      "-0.61",
+      "-0.04"
+    ],
+    "x": [
+      "0.48",
+      "41.71"
+    ],
+    "y": [
+      "-41.68",
+      "4.20"
+    ]
+  },
+  "properties": {
+    "phi1": {
+      "bounds": [
+        {
+          "field": "y",
+          "lower": {
+            "anchor_coefficient": "-1",
+            "offset": "2"
+          }
+        }
+      ]
+    },
+    "phi2": {
+      "bounds": [
+        {
+          "field": "y",
+          "lower": {
+            "anchor_coefficient": "-1",
+            "offset": "-2"
+          },
+          "upper": {
+            "anchor_coefficient": "-1",
+            "offset": "2"
+          }
+        },
+        {
+          "field": "theta",
+          "lower": "-0.786",
+          "upper": "-0.747"
+        }
+      ]
+    },
+    "phi3": {
+      "bounds": [
+        {
+          "field": "y",
+          "lower": {
+            "anchor_coefficient": "-1",
+            "offset": "0"
+          },
+          "upper": {
+            "anchor_coefficient": "-1",
+            "offset": "2"
+          }
+        },
+        {
+          "field": "omega",
+          "upper": "-0.12"
+        },
+        {
+          "field": "vx",
+          "upper": "-0.3"
+        }
+      ]
+    },
+    "phi4": {
+      "bounds": [
+        {
+          "field": "y",
+          "lower": {
+            "anchor_coefficient": "-1",
+            "offset": "-2"
+          },
+          "upper": {
+            "anchor_coefficient": "-1",
+            "offset": "2"
+          }
+        }
+      ]
+    }
+  },
+  "anchor_x": "20",
+  "rows": [
+    {
+      "cacc": "96.88",
+      "csec": "34.38",
+      "group": "phi1",
+      "id": "phi1-baseline",
+      "logic": "Baseline",
+      "page": 14,
+      "rmse": "36111/100000000",
+      "source_span": "Baseline\n3.6111 \u00d7 10\u22124\n96.88\n34.38"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "98.44",
+      "group": "phi1",
+      "id": "phi1-dl2",
+      "logic": "DL2",
+      "page": 14,
+      "rmse": "33063/50000000",
+      "source_span": "DL2\n6.6126 \u00d7 10\u22124\n100.00\n98.44"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "98.44",
+      "group": "phi1",
+      "id": "phi1-fuzzy-logic",
+      "logic": "Fuzzy logic",
+      "page": 14,
+      "rmse": "68871/100000000",
+      "source_span": "Fuzzy logic\n6.8871 \u00d7 10\u22124\n100.00\n98.44"
+    },
+    {
+      "cacc": "23.44",
+      "csec": "0.00",
+      "group": "phi2",
+      "id": "phi2-baseline",
+      "logic": "Baseline",
+      "page": 14,
+      "rmse": "36111/100000000",
+      "source_span": "Baseline\n3.6111 \u00d7 10\u22124\n23.44\n0.00"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "95.31",
+      "group": "phi2",
+      "id": "phi2-dl2",
+      "logic": "DL2",
+      "page": 14,
+      "rmse": "81/78125",
+      "source_span": "DL2\n1.0368 \u00d7 10\u22123\n100.00\n95.31"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "82.81",
+      "group": "phi2",
+      "id": "phi2-g\u00f6del-logic",
+      "logic": "G\u00f6del logic",
+      "page": 14,
+      "rmse": "10779/10000000",
+      "source_span": "G\u00f6del logic\n1.0779 \u00d7 10\u22123\n100.00\n82.81"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "82.81",
+      "group": "phi2",
+      "id": "phi2-\u0142ukasiewicz-logic",
+      "logic": "\u0141ukasiewicz logic",
+      "page": 14,
+      "rmse": "5389/5000000",
+      "source_span": "\u0141ukasiewicz logic\n1.0778 \u00d7 10\u22123\n100.00\n82.81"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "82.81",
+      "group": "phi2",
+      "id": "phi2-reichenbach-logic",
+      "logic": "Reichenbach logic",
+      "page": 14,
+      "rmse": "10779/10000000",
+      "source_span": "Reichenbach logic\n1.0779 \u00d7 10\u22123\n100.00\n82.81"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "85.94",
+      "group": "phi2",
+      "id": "phi2-yager-logic",
+      "logic": "Yager logic",
+      "page": 14,
+      "rmse": "2247/2000000",
+      "source_span": "Yager logic\n1.1235 \u00d7 10\u22123\n100.00\n85.94"
+    },
+    {
+      "cacc": "0.00",
+      "csec": "0.00",
+      "group": "phi3",
+      "id": "phi3-baseline",
+      "logic": "Baseline",
+      "page": 14,
+      "rmse": "36111/100000000",
+      "source_span": "Baseline\n3.6111 \u00d7 10\u22124\n0.00\n0.00"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "95.31",
+      "group": "phi3",
+      "id": "phi3-dl2",
+      "logic": "DL2",
+      "page": 14,
+      "rmse": "12287/10000000",
+      "source_span": "DL2\n1.2287 \u00d7 10\u22123\n100.00\n95.31"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "92.19",
+      "group": "phi3",
+      "id": "phi3-fuzzy-logic",
+      "logic": "Fuzzy logic",
+      "page": 14,
+      "rmse": "727/625000",
+      "source_span": "Fuzzy logic\n1.1632 \u00d7 10\u22123\n100.00\n92.19"
+    },
+    {
+      "cacc": "57.81",
+      "csec": "0.00",
+      "group": "phi4",
+      "id": "phi4-baseline",
+      "logic": "Baseline",
+      "page": 14,
+      "rmse": "36111/100000000",
+      "source_span": "Baseline\n3.6111 \u00d7 10\u22124\n57.81\n0.00"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "71.88",
+      "group": "phi4",
+      "id": "phi4-dl2",
+      "logic": "DL2",
+      "page": 14,
+      "rmse": "18491/10000000",
+      "source_span": "DL2\n1.8491 \u00d7 10\u22123\n100.00\n71.88"
+    },
+    {
+      "cacc": "100.00",
+      "csec": "93.75",
+      "group": "phi4",
+      "id": "phi4-fuzzy-logic",
+      "logic": "Fuzzy logic",
+      "page": 14,
+      "rmse": "2707/1250000",
+      "source_span": "Fuzzy logic\n2.1656 \u00d7 10\u22123\n100.00\n93.75"
+    }
+  ],
+  "metric_directions": {
+    "cacc": "max",
+    "csec": "max",
+    "rmse": "min"
+  },
+  "binding": null
+}

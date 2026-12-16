@@ -52,6 +52,84 @@
       }
     },
     {
+      "name": "thinker-question-explore",
+      "role": "question",
+      "operations": {
+        "inventory": {
+          "targets": [
+            "goal",
+            "question",
+            "system",
+            "functionality"
+          ],
+          "input": "Goal, inspected system boundary and available behavior evidence",
+          "output": "A functionality inventory distinguishing observed, specified, proposed and unknown behavior"
+        },
+        "brainstorm": {
+          "targets": [
+            "goal",
+            "question",
+            "system",
+            "functionality",
+            "insight"
+          ],
+          "input": "Goal, known functionality and unresolved distinctions",
+          "output": "Distinct candidate questions with meaning, purpose, origin and expected insight"
+        },
+        "select": {
+          "targets": [
+            "question"
+          ],
+          "input": "Candidate questions, goals, dependencies and feasible next actions",
+          "output": "A reasoned selection with retained alternatives and revisit conditions"
+        },
+        "open_from_insight": {
+          "targets": [
+            "insight",
+            "claim",
+            "counterexample"
+          ],
+          "input": "Existing results and the distinction they leave unresolved",
+          "output": "A motivated new question or an explicit decision to derive directly without creating one"
+        }
+      }
+    },
+    {
+      "name": "thinker-question-frame",
+      "role": "question",
+      "operations": {
+        "examine": {
+          "targets": [
+            "goal",
+            "question"
+          ],
+          "input": "A proposed inquiry and its context",
+          "output": "An assessment of what is requested, answerability requirements and missing definitions"
+        },
+        "clarify": {
+          "targets": [
+            "question"
+          ],
+          "input": "An inquiry with uncertain meaning or scope",
+          "output": "Object, domain, assumptions, quantifier, answer form, purpose and unresolved interpretation choices"
+        },
+        "compare": {
+          "targets": [
+            "question"
+          ],
+          "input": "Questions and their answer contracts",
+          "output": "A field comparison and a reasoned identity or scope distinction, with unresolved equivalence obligations"
+        },
+        "refine": {
+          "targets": [
+            "question"
+          ],
+          "input": "A question and an explicit proposed clarification or restriction",
+          "output": "A related question and context when needed, preserving the original meaning, answers and history"
+        }
+      }
+    },
+    {
       "name": "thinker-question-structure",
       "role": "question",
       "operations": {
@@ -75,6 +153,80 @@
           ],
           "input": "Source and destination inquiries with their answer contracts",
           "output": "A directed answer transformation, preconditions, preservation obligation and support status"
+        }
+      }
+    },
+    {
+      "name": "thinker-question-interest",
+      "role": "question",
+      "operations": {
+        "assess": {
+          "targets": [
+            "question"
+          ],
+          "input": "Meaning, purpose, goals, knowledge and available resources",
+          "output": "A qualitative value assessment with reasons, alternative actions and revisit conditions"
+        },
+        "reassess": {
+          "targets": [
+            "question"
+          ],
+          "input": "An existing interest assessment and a triggering change",
+          "output": "A justified priority or work-state change preserving the question and its answer evidence"
+        }
+      }
+    },
+    {
+      "name": "thinker-question-lifecycle",
+      "role": "question",
+      "operations": {
+        "transition": {
+          "targets": [
+            "question"
+          ],
+          "input": "Question history and the event prompting change",
+          "output": "An explicit lifecycle transition, preserved fields, reason and affected dependencies"
+        },
+        "inspect_preservation": {
+          "targets": [
+            "question",
+            "invariant",
+            "construction"
+          ],
+          "input": "A preservation subject, allowed operations and candidate invariant",
+          "output": "A precise preservation obligation and explicitly interpreted counterconditions with support status"
+        },
+        "challenge": {
+          "targets": [
+            "question",
+            "assumption",
+            "claim",
+            "counterexample"
+          ],
+          "input": "A challenged premise, answer, formulation, method or priority and its evidence",
+          "output": "A scoped account of what is defeated, what remains valid and which inquiries need reassessment"
+        }
+      }
+    },
+    {
+      "name": "thinker-question-algebra",
+      "role": "question",
+      "operations": {
+        "specify_operation": {
+          "targets": [
+            "question",
+            "construction"
+          ],
+          "input": "Proposed question operation and intended interpretation",
+          "output": "Input/output types, preconditions, partiality and separately stated law obligations"
+        },
+        "reduce_view": {
+          "targets": [
+            "question",
+            "construction"
+          ],
+          "input": "Question graph, intended smaller view, required tasks and future operations",
+          "output": "A retained/omitted information map and explicit preservation or reconstruction obligations"
         }
       }
     },
@@ -203,6 +355,139 @@
           ],
           "input": "Proposed conclusions and supporting artifacts",
           "output": "Supported statuses, scope corrections and missing justification"
+        }
+      }
+    },
+    {
+      "name": "thinker-check-input",
+      "role": "justification",
+      "operations": {
+        "bind": {
+          "targets": [
+            "question"
+          ],
+          "input": "Structured input and captured source artifacts",
+          "output": "Checked input identity and explicit interpretation boundary"
+        }
+      }
+    },
+    {
+      "name": "thinker-check-region",
+      "role": "assumptions",
+      "operations": {
+        "intersect": {
+          "targets": [
+            "question"
+          ],
+          "input": "Closed rational intervals and a fixed anchor",
+          "output": "Nonempty witness or conflicting bounds"
+        }
+      }
+    },
+    {
+      "name": "thinker-compare-options",
+      "role": "insight",
+      "operations": {
+        "pareto": {
+          "targets": [
+            "question"
+          ],
+          "input": "Complete metric rows and directions",
+          "output": "Nondominated options with dominance witnesses"
+        },
+        "select": {
+          "targets": [
+            "question"
+          ],
+          "input": "Frontier and optional explicit policy",
+          "output": "Unique conditional choice or retained ambiguity"
+        }
+      }
+    },
+    {
+      "name": "thinker-check-universal",
+      "role": "justification",
+      "operations": {
+        "bind": {
+          "targets": [
+            "question"
+          ],
+          "input": "Model, postcondition, arithmetic and region identity",
+          "output": "Binding identity or missing-input obligation"
+        },
+        "applicability": {
+          "targets": [
+            "question"
+          ],
+          "input": "Bound objects and registered checker",
+          "output": "Supported method or missing capability"
+        },
+        "affine_bound": {
+          "targets": [
+            "question"
+          ],
+          "input": "Exact affine function and nonempty rational box",
+          "output": "Exact maximum or violating input"
+        }
+      }
+    },
+    {
+      "name": "thinker-evaluate-step",
+      "role": "insight",
+      "operations": {
+        "evaluate": {
+          "targets": [
+            "question"
+          ],
+          "input": "Finite worlds, answers, exact losses, observation costs and alternative probabilistic models",
+          "output": "Conditional deterministic one-step minimax valuation, ties and missing-model status; no experiment execution"
+        },
+        "plan_sequence": {
+          "targets": [
+            "question"
+          ],
+          "input": "Finite research goal, observation purposes, losses, budget and coherent fixed-model likelihoods",
+          "output": "Ex-ante common policy tree for up to two observations, exact values, ties and explicit scope"
+        }
+      }
+    },
+    {
+      "name": "thinker-establish-answer",
+      "role": "justification",
+      "operations": {
+        "establish": {
+          "targets": [
+            "question",
+            "claim"
+          ],
+          "input": "Exact answer contract, retained assumptions and applicable proof or exhaustive observation evidence",
+          "output": "Scoped established answer, checked refutation or unresolved obligations; no promotion from recommendation"
+        }
+      }
+    },
+    {
+      "name": "thinker-decide-under-uncertainty",
+      "role": "insight",
+      "operations": {
+        "recommend": {
+          "targets": [
+            "question"
+          ],
+          "input": "Explicit objective, admitted policy, accepted observations and model assumptions",
+          "output": "Justified recommendation with model-specific residual risk and separate target-truth obligations"
+        }
+      }
+    },
+    {
+      "name": "thinker-record-observation",
+      "role": "insight",
+      "operations": {
+        "record": {
+          "targets": [
+            "question"
+          ],
+          "input": "A sourced reading, an available probe and an explicit model and observation history",
+          "output": "Consistent surviving possibilities or a model/history conflict; truth of the physical reading remains an assumption"
         }
       }
     },

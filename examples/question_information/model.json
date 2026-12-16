@@ -1,0 +1,32 @@
+{
+  "description": "An authored finite diagnostic model, not a claim about a measured processor. Boot here means exactly power AND clock.",
+  "worlds": ["off_stopped", "off_running", "on_stopped", "on_running"],
+  "contexts": {
+    "all": ["off_stopped", "off_running", "on_stopped", "on_running"],
+    "power_absent": ["off_stopped", "off_running"],
+    "power_present": ["on_stopped", "on_running"],
+    "inconsistent": []
+  },
+  "questions": {
+    "power": {
+      "meaning": "Is power present in the modeled state?",
+      "answers": {"off_stopped":"off","off_running":"off","on_stopped":"on","on_running":"on"}
+    },
+    "power_renamed": {
+      "meaning": "The same power distinction, with renamed answer labels.",
+      "answers": {"off_stopped":"absent","off_running":"absent","on_stopped":"present","on_running":"present"}
+    },
+    "clock": {
+      "meaning": "Is the clock running in the modeled state?",
+      "answers": {"off_stopped":"stopped","off_running":"running","on_stopped":"stopped","on_running":"running"}
+    },
+    "boot": {
+      "meaning": "Does power AND clock hold? This is a defined diagnostic goal, not real boot semantics.",
+      "answers": {"off_stopped":"no","off_running":"no","on_stopped":"no","on_running":"yes"}
+    },
+    "xor": {
+      "meaning": "Does exactly one of the power/clock flags hold? A second goal used to test combinations.",
+      "answers": {"off_stopped":"no","off_running":"yes","on_stopped":"yes","on_running":"no"}
+    }
+  }
+}

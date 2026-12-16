@@ -1,6 +1,6 @@
 name = "thinker_lean"
 version = "0.1.0"
-defaultTargets = ["thinker_repair"]
+defaultTargets = ["ThinkerLean", "thinker_demo", "thinker_policy_oracle", "thinker_catalogue_oracle", "thinker_cycle", "thinker_research", "thinker_evidence", "thinker_repair"]
 
 [leanOptions]
 autoImplicit = false
@@ -8,6 +8,30 @@ warningAsError = true
 
 [[lean_lib]]
 name = "ThinkerLean"
+
+[[lean_exe]]
+name = "thinker_demo"
+root = "Main"
+
+[[lean_exe]]
+name = "thinker_policy_oracle"
+root = "GoalOracle"
+
+[[lean_exe]]
+name = "thinker_catalogue_oracle"
+root = "CatalogueOracle"
+
+[[lean_exe]]
+name = "thinker_cycle"
+root = "CycleMain"
+
+[[lean_exe]]
+name = "thinker_research"
+root = "ResearchMain"
+
+[[lean_exe]]
+name = "thinker_evidence"
+root = "EvidenceMain"
 
 [[lean_exe]]
 name = "thinker_repair"

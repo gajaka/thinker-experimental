@@ -1,0 +1,2327 @@
+{
+  "model": {
+    "schema": "thinker-atms-support/v1",
+    "nodes": [
+      {
+        "key": "a_A_R01_report",
+        "statement": {
+          "name": "a_A_R01_report",
+          "version": "9365365ffd7e72809657165eb51fe8ea4e388b681106a6805bb3e7781c7ead04"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Rely on A's report of the framework construction and its advertised restrictions.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_supported_translations",
+        "statement": {
+          "name": "a_supported_translations",
+          "version": "b62044f4cc50b2b342f483acafba585bf0d9ecc6d21c3cd69992019c3f32cea5"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "P and Q are quantifier-free within the selected supported logical translations.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_coordinate_bounds",
+        "statement": {
+          "name": "a_coordinate_bounds",
+          "version": "cb05c5ebbb52e5d04be4f7a293b29136c4ede852ff5d4f8dfd2629d4767789e3"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "P uses the declared constant coordinate-bound fragment.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_rectangular_approximate_search",
+        "statement": {
+          "name": "a_rectangular_approximate_search",
+          "version": "34db00709b19b32837356d271fc72bea86c4cde5fe12d4c932b7f6ff64ba532b"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "The practical use is restricted to the reported rectangular regions and approximate PGD/AutoPGD search.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_A_R02_report",
+        "statement": {
+          "name": "a_A_R02_report",
+          "version": "23e12750b86bb25aa165d87ad97c6029b8d212eee434787d412b6b46baab121a"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Rely on A's representational robustness and controller constructions.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_faithful_regions",
+        "statement": {
+          "name": "a_faithful_regions",
+          "version": "2485e1bc95c00a54f430f0c7ea51683f0d87a5f8907923f5c50ba05d22c0d091"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Use faithful region predicates and bounds for the selected representational examples.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_faithful_output_scales",
+        "statement": {
+          "name": "a_faithful_output_scales",
+          "version": "3b018430a3a8d9619098fd55f4a4682a469f5cc198d1d45e30e21575d6294710"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Preserve the output scale in each represented controller property.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_faithful_inequalities",
+        "statement": {
+          "name": "a_faithful_inequalities",
+          "version": "20d0e209c2d3533906e39b558c0b5596c3560649e697d2eb718adbc8cfa21d3c"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Preserve the intended inequality direction and strictness.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_E_acas_report",
+        "statement": {
+          "name": "a_E_acas_report",
+          "version": "1a8ff8fac83c3052125f40e13f108290e7e8cc25f4435b6a8c94585d8abc6d79"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Rely on E's report that corrected ACAS bounds agree with its predicate for rational inputs.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_acas_correction_used",
+        "statement": {
+          "name": "a_acas_correction_used",
+          "version": "f0b2a27a8071144a7c37fed0fa5f9973fe0a37824acdccba02f2f3546d354fa7"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Use the reported R18 correction when the ACAS transcription is included.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_nonempty_region",
+        "statement": {
+          "name": "a_nonempty_region",
+          "version": "565785e0536db70a297b50b7d2454c7c758f8653ecff5d6773d3960702fd595c"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Restrict the stated objective recipe to a nonempty admissible search region.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_penalty_orientation",
+        "statement": {
+          "name": "a_penalty_orientation",
+          "version": "6e208f2ec35d2d6e919387ac6da4f70072120702ba0110ec08a82771ae13c60a"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Orient the chosen logical term as an appropriate minimization penalty.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_network_occurrence_restriction",
+        "statement": {
+          "name": "a_network_occurrence_restriction",
+          "version": "5bfd5691bea93349c372281971356fe133e67976b99da636cb6855021e4ba4fc"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Keep network occurrences in Q and out of P.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_C_patch_report",
+        "statement": {
+          "name": "a_C_patch_report",
+          "version": "80c88bdf1e3e554267713e9c93657f89c6d6885208c23cb0f16ec567ef0d135a"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Rely on C's report of the swapped arguments and double-normalization correction.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_D_patch_snapshot",
+        "statement": {
+          "name": "a_D_patch_snapshot",
+          "version": "4dc7079b70a8559eea7a1fae7e97dd06baf5527e58cda5976480b419f96aa902"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Use the frozen D patch: keyword threshold binding and removal of premature normalization.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_pinned_upstream_revision",
+        "statement": {
+          "name": "a_pinned_upstream_revision",
+          "version": "75bde03b9fa80e08cecd21bdb84fffff928ff7309bef7de39b4a2584fe188527"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Bind the reported correction to property-driven-ml revision 616df1e5baaabf7b42dc26320c00fb297903c87a.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_vy_choice_preserved",
+        "statement": {
+          "name": "a_vy_choice_preserved",
+          "version": "ab59413d2518264f984d22d86ffdc8db1d9dae16b98ff2534b22a5d23c3edeaa"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Preserve upstream v_y as the velocity coordinate.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_postcondition_preserved",
+        "statement": {
+          "name": "a_postcondition_preserved",
+          "version": "3b5212cb8ef0cb3f88e0635698c92dd5c9a081d9059253011e5b652c57c83d7e"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Preserve the upstream postcondition and its output scale.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_sampler_preserved",
+        "statement": {
+          "name": "a_sampler_preserved",
+          "version": "3235f59702d127bdd7dcd81085b2c46d1a4168d88f1f186382436d224fea60cb"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Preserve the upstream sampler behavior.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_attack_preserved",
+        "statement": {
+          "name": "a_attack_preserved",
+          "version": "9d8457297a2ab4512b7cc084e60bbf49bb74141744cc3359dc6284bb5a44b99f"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Preserve the upstream attack behavior.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_B_real_report",
+        "statement": {
+          "name": "a_B_real_report",
+          "version": "997a2fdf27be5cfcea05bbc6a1920cc9b8aba6c15f373049fbfdf08dd57555c3"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "cube-pairs-0-to-1-six-coordinates-distance-at-most-0.001",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "exact_real",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "network_identity",
+              {
+                "name": "B-named-published-DL2-and-reduction",
+                "version": "source-report-only"
+              }
+            ]
+          ]
+        },
+        "explanation": "Rely on B's reported real robustness bound 0.031 for the named DL2 original/reduced networks under P.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_C1_scope_matched",
+        "statement": {
+          "name": "a_C1_scope_matched",
+          "version": "57cb8d6179b321ad3548e6b8979cc4e04117f2ec6ff36ef634672ea5e3c0d5dd"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "cube-pairs-0-to-1-six-coordinates-distance-at-most-0.001",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "exact_real",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "network_identity",
+              {
+                "name": "B-named-published-DL2-and-reduction",
+                "version": "source-report-only"
+              }
+            ]
+          ]
+        },
+        "explanation": "Use B's named DL2 artifacts, normalized cube pairs and coordinate differences at most 0.001 in real arithmetic.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "a_B_float32_observations",
+        "statement": {
+          "name": "a_B_float32_observations",
+          "version": "0a0370cc7c5c45a6c7cdb89eea272f9fd0bf472ce7bbe223bd1cf816e91b7cff"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "cube-pairs-0-to-1-six-coordinates-distance-at-most-0.001",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "every-float32-execution-target",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "network_identity",
+              {
+                "name": "B-named-published-DL2-and-reduction",
+                "version": "source-report-only"
+              }
+            ]
+          ]
+        },
+        "explanation": "Retain B's finite float32 comparison observations in the stated tested layouts.",
+        "kind": "assumption",
+        "proof_for": []
+      },
+      {
+        "key": "r_framework_scope",
+        "statement": {
+          "name": "r_framework_scope",
+          "version": "ebdad53c3d8141b288f8666a161e2c2c573dd417cb15038f693be8b82e822912"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Conditional use of the source-reported R01 construction in its advertised fragment.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_L01",
+        "statement": {
+          "name": "c_L01",
+          "version": "7633d1309d865f3e94da2498225e68bb026899422721133a7436fe4e435f5790"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Scoped full answer to Q1: a reported practical construction; no universal satisfaction guarantee.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_L04",
+        "statement": {
+          "name": "c_L04",
+          "version": "e308aa6968b69840372eddbdba9681f5b61e028cc82c237759868ff2468acfde"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Scoped full representational answer to Q3, using the ACAS correction; no trained-network satisfaction claim.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_L02",
+        "statement": {
+          "name": "c_L02",
+          "version": "b9a2611db9763543ac5f1378c3e14c0f34804b10c759d4e4d1fcf35b3b8891f0"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Only the stated region/loss/objective recipe from R01/Q2; general well-definedness remains unresolved.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_L03",
+        "statement": {
+          "name": "c_L03",
+          "version": "d279ae82dc2d6b190e3d82edc10e3aad539ed7d5e9b05dda0aa99b0984e2c9a5"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Only the advertised restrictions from R01/Q8; a complete FOL characterization remains unresolved.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_L09",
+        "statement": {
+          "name": "c_L09",
+          "version": "8398795288d07dd1ffda54079119a70a11e16d993f531ad4d76bec0bb9a66d2a"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Only the corrected-region prerequisite from R05/Q6; no corrected training outcome is established.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "unresolved_Q2_complete",
+        "statement": {
+          "name": "unresolved_Q2_complete",
+          "version": "33add240eff4c686b73573b6ba613b3eef5bbc03f86e1848ad203e2e800a0d33"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "A complete objective contract including empty regions, polarity and general operational search.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "unresolved_Q8_complete",
+        "statement": {
+          "name": "unresolved_Q8_complete",
+          "version": "3a619c048d0a81398eaa0930ecb9aa0098644fa9d8f8a116dcd4f5526dfb6c67"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "A complete syntactic/semantic characterization of all admissible formulas and objectives.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "unresolved_Q6_outcomes",
+        "statement": {
+          "name": "unresolved_Q6_outcomes",
+          "version": "56e159015d16c028c2fe2dfc705e65699d503c20478d4d78c30f6769bd600d51"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "document-report-applicability-universe",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "propositional-source-report-support-not-execution",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_A",
+              {
+                "name": "paper.pdf",
+                "version": "c51055b4c5a1a58b416ff2ff0622aed9bcc065fb588866a1c4d9d43a546ad438"
+              }
+            ],
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "document_C",
+              {
+                "name": "README.md",
+                "version": "ea719166a40e38df101602ce0624291d3853209c1ef3a54ecb854b243c1f5854"
+              }
+            ],
+            [
+              "document_D",
+              {
+                "name": "minimal_patch.txt",
+                "version": "9da83eaca59d664318d974a85dacc0f827083daee7c05b8be9a1982dc116b886"
+              }
+            ],
+            [
+              "document_E",
+              {
+                "name": "README.md",
+                "version": "1834242ecb2ec752a79abfe4e2146676047aa2948cea37555532bf9a25ae4596"
+              }
+            ]
+          ]
+        },
+        "explanation": "Corrected CAcc, CSec and RMSE plus correspondence to original experimental artifacts.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_C1_real",
+        "statement": {
+          "name": "c_C1_real",
+          "version": "dff51111477c16e1b5bfae78e2566df8bcb5d3005514a8ac167ac758d21b8a4e"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "cube-pairs-0-to-1-six-coordinates-distance-at-most-0.001",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "exact_real",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "network_identity",
+              {
+                "name": "B-named-published-DL2-and-reduction",
+                "version": "source-report-only"
+              }
+            ]
+          ]
+        },
+        "explanation": "Conditional reliance on the reported exact-real DL2 robustness result on the specified cube pairs.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "c_C1_float32",
+        "statement": {
+          "name": "c_C1_float32",
+          "version": "34047622eac9e34144eee975d8d893d6ba6619311887a909dfb470df077c3025"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "cube-pairs-0-to-1-six-coordinates-distance-at-most-0.001",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "every-float32-execution-target",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "network_identity",
+              {
+                "name": "B-named-published-DL2-and-reduction",
+                "version": "source-report-only"
+              }
+            ]
+          ]
+        },
+        "explanation": "Every specified float32 execution of the reduced network satisfies the 0.1 robustness contract.",
+        "kind": "claim",
+        "proof_for": []
+      },
+      {
+        "key": "p_C1_transport",
+        "statement": {
+          "name": "p_C1_transport",
+          "version": "409da1527532a3b056a2b58287744a09f2e97536caf9945397d3389c238849ef"
+        },
+        "scope": {
+          "context": {
+            "name": "six-case-Alsomitra-pilot",
+            "version": "077574489e2e23eb2a95520ae9137e785d5bb37fdb9663ea3189f76f57372f73"
+          },
+          "domain": {
+            "name": "cube-pairs-0-to-1-six-coordinates-distance-at-most-0.001",
+            "version": "v1"
+          },
+          "arithmetic": {
+            "name": "every-float32-execution-target",
+            "version": "v1"
+          },
+          "artifacts": [
+            [
+              "document_B",
+              {
+                "name": "NETWORK_REDUCTION.pdf",
+                "version": "41e019f788ff478bd5ba48bf13905559edc8e3e541a467a584f2ef57c4e9478d"
+              }
+            ],
+            [
+              "network_identity",
+              {
+                "name": "B-named-published-DL2-and-reduction",
+                "version": "source-report-only"
+              }
+            ]
+          ]
+        },
+        "explanation": "A universal numerical transfer proof with matched executions, input predicate and error budget 0.031 + e_x + e_y <= 0.1.",
+        "kind": "bridge_proof",
+        "proof_for": [
+          "c_C1_real",
+          "c_C1_float32"
+        ]
+      }
+    ],
+    "justifications": [
+      {
+        "key": "r_fragment",
+        "premises": [
+          "a_A_R01_report",
+          "a_supported_translations",
+          "a_coordinate_bounds"
+        ],
+        "conclusion": "r_framework_scope",
+        "evidence": {
+          "name": "manual-source-interpretation-r_fragment",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_L01",
+        "premises": [
+          "r_framework_scope",
+          "a_rectangular_approximate_search"
+        ],
+        "conclusion": "c_L01",
+        "evidence": {
+          "name": "manual-source-interpretation-r_L01",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_L04",
+        "premises": [
+          "a_A_R02_report",
+          "a_E_acas_report",
+          "a_faithful_regions",
+          "a_faithful_output_scales",
+          "a_faithful_inequalities",
+          "a_acas_correction_used"
+        ],
+        "conclusion": "c_L04",
+        "evidence": {
+          "name": "manual-source-interpretation-r_L04",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_L02",
+        "premises": [
+          "a_A_R01_report",
+          "a_nonempty_region",
+          "a_penalty_orientation"
+        ],
+        "conclusion": "c_L02",
+        "evidence": {
+          "name": "manual-source-interpretation-r_L02",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_L03",
+        "premises": [
+          "r_framework_scope",
+          "a_network_occurrence_restriction"
+        ],
+        "conclusion": "c_L03",
+        "evidence": {
+          "name": "manual-source-interpretation-r_L03",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_L09",
+        "premises": [
+          "a_C_patch_report",
+          "a_D_patch_snapshot",
+          "a_pinned_upstream_revision",
+          "a_vy_choice_preserved",
+          "a_postcondition_preserved",
+          "a_sampler_preserved",
+          "a_attack_preserved"
+        ],
+        "conclusion": "c_L09",
+        "evidence": {
+          "name": "manual-source-interpretation-r_L09",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_C1_real",
+        "premises": [
+          "a_B_real_report",
+          "a_C1_scope_matched"
+        ],
+        "conclusion": "c_C1_real",
+        "evidence": {
+          "name": "manual-source-interpretation-r_C1_real",
+          "version": "v1"
+        },
+        "kind": "inference",
+        "proof": ""
+      },
+      {
+        "key": "r_C1_bridge",
+        "premises": [
+          "c_C1_real"
+        ],
+        "conclusion": "c_C1_float32",
+        "evidence": {
+          "name": "unresolved-C1-transfer-obligation",
+          "version": "v1"
+        },
+        "kind": "bridge",
+        "proof": "p_C1_transport"
+      }
+    ],
+    "nogoods": [],
+    "navigation": [
+      {
+        "id": "finite-observations-are-related",
+        "source": "a_B_float32_observations",
+        "target": "c_C1_float32",
+        "role": "related",
+        "explanation": "Finite observations motivate a numerical argument; they do not supply one."
+      }
+    ],
+    "scope": "Declared support model; evidence meaning is not checked here"
+  },
+  "targets": {
+    "L01": "c_L01",
+    "L04": "c_L04",
+    "L02": "c_L02",
+    "L03": "c_L03",
+    "L09": "c_L09",
+    "C1": "c_C1_float32"
+  },
+  "active": [
+    "a_A_R01_report",
+    "a_A_R02_report",
+    "a_B_float32_observations",
+    "a_B_real_report",
+    "a_C1_scope_matched",
+    "a_C_patch_report",
+    "a_D_patch_snapshot",
+    "a_E_acas_report",
+    "a_acas_correction_used",
+    "a_attack_preserved",
+    "a_coordinate_bounds",
+    "a_faithful_inequalities",
+    "a_faithful_output_scales",
+    "a_faithful_regions",
+    "a_network_occurrence_restriction",
+    "a_nonempty_region",
+    "a_penalty_orientation",
+    "a_pinned_upstream_revision",
+    "a_postcondition_preserved",
+    "a_rectangular_approximate_search",
+    "a_sampler_preserved",
+    "a_supported_translations",
+    "a_vy_choice_preserved"
+  ],
+  "labels": {
+    "r_framework_scope": [
+      [
+        "a_A_R01_report",
+        "a_coordinate_bounds",
+        "a_supported_translations"
+      ]
+    ],
+    "c_L01": [
+      [
+        "a_A_R01_report",
+        "a_coordinate_bounds",
+        "a_rectangular_approximate_search",
+        "a_supported_translations"
+      ]
+    ],
+    "c_L04": [
+      [
+        "a_A_R02_report",
+        "a_E_acas_report",
+        "a_acas_correction_used",
+        "a_faithful_inequalities",
+        "a_faithful_output_scales",
+        "a_faithful_regions"
+      ]
+    ],
+    "c_L02": [
+      [
+        "a_A_R01_report",
+        "a_nonempty_region",
+        "a_penalty_orientation"
+      ]
+    ],
+    "c_L03": [
+      [
+        "a_A_R01_report",
+        "a_coordinate_bounds",
+        "a_network_occurrence_restriction",
+        "a_supported_translations"
+      ]
+    ],
+    "c_L09": [
+      [
+        "a_C_patch_report",
+        "a_D_patch_snapshot",
+        "a_attack_preserved",
+        "a_pinned_upstream_revision",
+        "a_postcondition_preserved",
+        "a_sampler_preserved",
+        "a_vy_choice_preserved"
+      ]
+    ],
+    "c_C1_real": [
+      [
+        "a_B_real_report",
+        "a_C1_scope_matched"
+      ]
+    ],
+    "c_C1_float32": [],
+    "p_C1_transport": [],
+    "unresolved_Q2_complete": [],
+    "unresolved_Q8_complete": [],
+    "unresolved_Q6_outcomes": []
+  },
+  "lost": {
+    "a_A_R01_report": [
+      "r_framework_scope",
+      "c_L01",
+      "c_L02",
+      "c_L03"
+    ],
+    "a_A_R02_report": [
+      "c_L04"
+    ],
+    "a_B_float32_observations": [],
+    "a_B_real_report": [
+      "c_C1_real"
+    ],
+    "a_C1_scope_matched": [
+      "c_C1_real"
+    ],
+    "a_C_patch_report": [
+      "c_L09"
+    ],
+    "a_D_patch_snapshot": [
+      "c_L09"
+    ],
+    "a_E_acas_report": [
+      "c_L04"
+    ],
+    "a_acas_correction_used": [
+      "c_L04"
+    ],
+    "a_attack_preserved": [
+      "c_L09"
+    ],
+    "a_coordinate_bounds": [
+      "r_framework_scope",
+      "c_L01",
+      "c_L03"
+    ],
+    "a_faithful_inequalities": [
+      "c_L04"
+    ],
+    "a_faithful_output_scales": [
+      "c_L04"
+    ],
+    "a_faithful_regions": [
+      "c_L04"
+    ],
+    "a_network_occurrence_restriction": [
+      "c_L03"
+    ],
+    "a_nonempty_region": [
+      "c_L02"
+    ],
+    "a_penalty_orientation": [
+      "c_L02"
+    ],
+    "a_pinned_upstream_revision": [
+      "c_L09"
+    ],
+    "a_postcondition_preserved": [
+      "c_L09"
+    ],
+    "a_rectangular_approximate_search": [
+      "c_L01"
+    ],
+    "a_sampler_preserved": [
+      "c_L09"
+    ],
+    "a_supported_translations": [
+      "r_framework_scope",
+      "c_L01",
+      "c_L03"
+    ],
+    "a_vy_choice_preserved": [
+      "c_L09"
+    ]
+  }
+}

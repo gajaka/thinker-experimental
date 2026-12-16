@@ -1,4 +1,4 @@
-# Thinker | Experimental interface repair
+# Thinker | Experimental research engine
 
 > **Can we build a research engine that systematically distinguishes assumptions, conjectures, counterexamples and formally verified knowledge?**
 
@@ -13,7 +13,35 @@ Thinker began with these four questions. We return to them whenever a
 result changes the direction of an investigation. A counterexample can
 settle one question and open the next.
 
-[**Open the interactive graph**](https://gajaka.github.io/thinker-experimental/) · [How it works](#how-the-engine-applies-the-questions) · [Run the examples](#run-the-two-examples)
+[**Open the interactive graph**](https://gajaka.github.io/thinker-experimental/) · [How it works](#how-the-engine-applies-the-questions) · [Explore all 29 examples](examples/README.md) · [Run the two graph examples](#run-the-two-examples)
+
+## Start with one question
+
+You have two actions to identify a hidden number between 0 and 7. Should you inspect two bits or spend the first action calibrating an instrument?
+
+Run these commands from the repository root with Python 3.12 on macOS or Linux. Each command prints a fresh directory containing a result index and a log. The first four examples work offline with the Python standard library.
+
+```sh
+python3 -B examples/run.py planned
+python3 -B examples/run.py myopic
+python3 -B examples/run.py evidence
+python3 -B examples/run.py review
+```
+
+The calibrated read identifies **5**. Two bit measurements leave **1 or 5**. The third example rechecks a recorded Qwen extraction by executing both policies again. The fourth shows how a review can reject an overgeneralization and leave the journal unchanged.
+
+[**Browse the examples and setup instructions**](examples/README.md)
+
+| Group | Examples | Requirements |
+|---|---:|---|
+| [Python](examples/README.md#python) | 17 | Standard library, including two offline Qwen replays |
+| [Lean](examples/README.md#lean) | 8 | Lean 4.37.0 and the local audit |
+| [PPGraph](examples/README.md#ppgraph) | 2 | Pinned PPGraph and Mathlib dependencies |
+| [Scientific computing](examples/README.md#scientific-computing) | 2 | NumPy and SciPy. Neural policy selection also uses Lean and a public recording. |
+
+[Live Qwen instructions](examples/README.md#optional-live-qwen-inference) cover optional local inference on Apple Silicon. The interactive graph above follows the two interface-repair examples below.
+
+## Recover the sum of two bytes
 
 Can you reconstruct the sum of two unsigned bytes if an interface returns only
 the low byte? Try `0 + 0` and `255 + 1`. Both return `0`, although their exact
@@ -71,9 +99,9 @@ recorded evidence. One Python reviewer applies all four rules to each engine act
 
 ## Run the two examples
 
-Use Python 3.10 or newer and Lean 4.37.0 with Lake on macOS or Linux. The
+Use Python 3.12 and Lean 4.37.0 with Lake on macOS or Linux. The
 engine uses POSIX file locks. Install the pinned toolchain with `elan` if it
-is missing. The Lean code uses only the bundled libraries. Run these commands
+is missing. These two examples use only the bundled Lean libraries. Run these commands
 from the extracted directory, including its hidden `.agents` folder.
 
 ```sh
@@ -106,7 +134,7 @@ effects of its result. A failed tool call leaves the claim unresolved.
 ## Check the result
 
 ```sh
-python3 -B -m unittest discover -s tests
+python3 -B -m unittest discover -s tests -p test_interface_repair.py
 python3 -B scripts/build_repair_graph.py --check
 python3 -B thinker-lean/scripts/check_repair.py --out runs/check-repair.json
 ```
@@ -128,12 +156,18 @@ and `byte_recombine` justify the compressed domain and reconstruction formula.
 The proof scope covers the stated Lean model. The Python planner, JSON
 translation and file system remain outside that proof.
 
-This is a source-only selection from Thinker. It includes the seven skill
-descriptions used in this study, with handbook links rendered as text. The
-full research archive, original runs, model experiments and optional
-PPGraph dependencies are excluded. The example demonstrates bounded repair.
-It establishes no comparative advantage over other approaches.
+## Verify all examples
+
+After installing the pinned dependencies, run the following checks from the repository root. The full test suite uses the optional PPGraph bridge. Live inference and the neural recording have separate commands in the [guide](examples/README.md).
+
+```sh
+python3 -B thinker-lean/scripts/verify.py
+python3 -B thinker-lean/probability/verify.py
+python3 -B -m unittest discover -s tests
+```
+
+This release includes selected source files, synthetic controls, attributed numerical transcriptions and bounded model outputs on an authored note. The full research archive, training data, model weights and earlier journals stay outside the package. These examples establish no general performance advantage.
 
 ## License
 
-The experimental program is distributed under the [MIT License](LICENSE).
+The original software is distributed under the [MIT License](LICENSE). External benchmarks, recordings, libraries and model weights retain their respective terms. See the [examples guide](examples/README.md) for sources.

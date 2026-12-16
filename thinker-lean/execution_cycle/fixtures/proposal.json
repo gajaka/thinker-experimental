@@ -1,0 +1,50 @@
+{
+  "base_revision": 0,
+  "target": "Q-compare-power-boot",
+  "context": "authored-power-clock-all-worlds-v1",
+  "assumptions": [
+    "Exactly the four listed worlds are considered.",
+    "Boot means the Boolean conjunction of power and clock in this model.",
+    "Each answer map is deterministic and complete on the declared worlds."
+  ],
+  "skill": "thinker-question",
+  "operation": "compare",
+  "reason": "Audit whether power alone retains the information required by the defined boot question.",
+  "before": {
+    "question": {
+      "decision": "admit",
+      "note": "The target is finite information comparison, not the actual boot state."
+    },
+    "assumptions": {
+      "decision": "admit",
+      "note": "The conclusion is conditional on the supplied finite answer maps."
+    },
+    "insight": {
+      "decision": "admit",
+      "note": "The comparison can show whether the retained distinction suffices."
+    },
+    "justification": {
+      "decision": "admit",
+      "note": "Require the native proved comparator to establish the relation; approval alone is insufficient."
+    }
+  },
+  "after": {
+    "question": {
+      "decision": "admit",
+      "note": "The target is finite information comparison, not the actual boot state."
+    },
+    "assumptions": {
+      "decision": "admit",
+      "note": "The conclusion is conditional on the supplied finite answer maps."
+    },
+    "insight": {
+      "decision": "admit",
+      "note": "The comparison can show whether the retained distinction suffices."
+    },
+    "justification": {
+      "decision": "admit",
+      "note": "Require the native proved comparator to establish the relation; approval alone is insufficient."
+    }
+  },
+  "claimed": null
+}

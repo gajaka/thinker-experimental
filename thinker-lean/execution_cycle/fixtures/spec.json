@@ -1,0 +1,49 @@
+{
+  "id": "Q-compare-power-boot",
+  "meaning": "Does the power answer carry the same, more, less or incomparable information relative to the defined boot answer?",
+  "purpose": "Check whether this retained view preserves the distinctions required by the defined goal.",
+  "context": "authored-power-clock-all-worlds-v1",
+  "assumptions": [
+    "Exactly the four listed worlds are considered.",
+    "Boot means the Boolean conjunction of power and clock in this model.",
+    "Each answer map is deterministic and complete on the declared worlds."
+  ],
+  "rows": [
+    {
+      "world": "off_stopped",
+      "left": [
+        "off"
+      ],
+      "right": [
+        "no"
+      ]
+    },
+    {
+      "world": "off_running",
+      "left": [
+        "off"
+      ],
+      "right": [
+        "no"
+      ]
+    },
+    {
+      "world": "on_stopped",
+      "left": [
+        "on"
+      ],
+      "right": [
+        "no"
+      ]
+    },
+    {
+      "world": "on_running",
+      "left": [
+        "on"
+      ],
+      "right": [
+        "yes"
+      ]
+    }
+  ]
+}

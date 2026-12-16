@@ -1,0 +1,12 @@
+{
+  "purpose": "note-evidence",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "request_sha256": "d1b5bc218a34fed56fd05c1eec1b6909e921bcde5ce371ce4168c29bc1e6fd8f",
+  "response": {
+    "hidden": "5",
+    "identified_by": "calibrated",
+    "observations": "The calibrated controller identified 5. The two individual bit measurements left both 1 and 5 possible."
+  },
+  "source_sha256": "bf34ce3d7028d7370ac1bec681109182fed9376129c07ccd6d5d247bf6bc36fa"
+}
