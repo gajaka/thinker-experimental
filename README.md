@@ -1,5 +1,7 @@
 # Thinker | Experimental interface repair
 
+> **Can we build a research engine that systematically distinguishes assumptions, conjectures, counterexamples and formally verified knowledge?**
+
 ## The Four Riders
 
 1. **What exactly is the question?**
