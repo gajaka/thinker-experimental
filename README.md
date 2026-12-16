@@ -1,6 +1,17 @@
 # Thinker | Experimental interface repair
 
-[**Open the interactive graph**](GRAPH.html) · [Four Riders](#the-four-riders) · [Run the examples](#run-the-two-examples)
+## The Four Riders
+
+1. **What exactly is the question?**
+2. **What is assumed?**
+3. **Which step brings a new insight?**
+4. **What has actually been proved?**
+
+Thinker began with these four questions. We return to them whenever a
+result changes the direction of an investigation. A counterexample can
+settle one question and open the next.
+
+[**Open the interactive graph**](https://gajaka.github.io/thinker-experimental/) · [How it works](#how-the-engine-applies-the-questions) · [Run the examples](#run-the-two-examples)
 
 Can you reconstruct the sum of two unsigned bytes if an interface returns only
 the low byte? Try `0 + 0` and `255 + 1`. Both return `0`, although their exact
@@ -12,7 +23,7 @@ counterexample and looks for a sufficient extension of the interface.
 Python coordinates the study. A compiled Lean 4 program checks candidate views.
 The example runs locally and needs no model, API key, paper or external dataset.
 
-## The Four Riders
+## How the engine applies the questions
 
 **Every engine action needs four reviews before execution and four more
 before its result can enter the journal.** The same four roles review the final claim
@@ -53,7 +64,7 @@ open any Rider to see the recorded decisions. Arrows show how evidence
 supports or motivates later work. Numbers follow journal order. In **Two
 bits**, compare steps 4 and 5 to see why a promising repair can fail.
 
-The graph is an offline replay of two local runs. Its captions explain the
+The graph replays two recorded runs. For offline use, open `GRAPH.html` in a browser after extracting the package. Its captions explain the
 recorded evidence. One Python reviewer applies all four rules to each engine action. The browser reads the saved trace without executing Lean.
 
 ## Run the two examples

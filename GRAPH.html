@@ -563,13 +563,15 @@ const $=id=>document.getElementById(id);
 const data=JSON.parse($("trace").textContent);
 const pad=n=>String(n).padStart(2,"0");
 const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
-const base=location.pathname.endsWith("/experimental/GRAPH.html")?"../":"./";
+const base=location.hostname==="gajaka.github.io"
+ ? "https://github.com/gajaka/thinker-experimental/blob/main/"
+ : location.pathname.endsWith("/experimental/GRAPH.html")?"../":"./";
 $("license").href=base+"LICENSE";
 const roles=[
- ["question","Question","What must an answer establish?","#246084","#e5f2fa","M7 8a5 5 0 1 1 8 4l-3 2v2M12 20v.1"],
- ["assumptions","Assumptions","Which conditions must hold?","#775091","#efe9f6","M12 3l9 17H3L12 3zM12 10v4m0 3v.1"],
- ["insight","Insight","What did this step change?","#915321","#fff0d6","M8 15a7 7 0 1 1 8 0l-1 2H9zM10 21h4"],
- ["justification","Justification","Which evidence supports the claim?","#006953","#ddf1e7","M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6"]
+ ["question","Question","What exactly is the question?","#246084","#e5f2fa","M7 8a5 5 0 1 1 8 4l-3 2v2M12 20v.1"],
+ ["assumptions","Assumptions","What is assumed?","#775091","#efe9f6","M12 3l9 17H3L12 3zM12 10v4m0 3v.1"],
+ ["insight","Insight","Which step brings a new insight?","#915321","#fff0d6","M8 15a7 7 0 1 1 8 0l-1 2H9zM10 21h4"],
+ ["justification","Justification","What has actually been proved?","#006953","#ddf1e7","M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6"]
 ];
 const guides={
  bytes:{
